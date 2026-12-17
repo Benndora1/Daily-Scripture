@@ -110,6 +110,7 @@ class _FaithManifestationModalState
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Close divine decrees',
                     icon: const Icon(
                       Icons.close,
                       size: 20,

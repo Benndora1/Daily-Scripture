@@ -577,6 +577,7 @@ class PrayerWallScreen extends ConsumerWidget {
                   ],
                   const SizedBox(width: 4),
                   IconButton(
+                    tooltip: 'Delete prayer',
                     visualDensity: VisualDensity.compact,
                     icon: const Icon(
                       Icons.delete_outline,

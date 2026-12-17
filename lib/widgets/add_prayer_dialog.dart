@@ -66,6 +66,7 @@ class _AddPrayerDialogState extends ConsumerState<AddPrayerDialog> {
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.goldLight),
                   ),
                   IconButton(
+                    tooltip: 'Close new prayer dialog',
                     icon: const Icon(
                       Icons.close,
                       size: 20,

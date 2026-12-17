@@ -113,45 +113,60 @@ class AudioPlayerBar extends ConsumerWidget {
                     ),
                   ),
                   if (audio.isNarrating)
-                    GestureDetector(
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        notifier.cycleNarrationSpeed();
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.gold.withAlpha(28),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.borderGold),
-                        ),
-                        child: Text(
-                          "${audio.narrationSpeed}x",
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
+                    Semantics(
+                      button: true,
+                      label:
+                          'Change narration speed, currently ${audio.narrationSpeed}x',
+                      child: Tooltip(
+                        message: 'Change narration speed',
+                        child: GestureDetector(
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            notifier.cycleNarrationSpeed();
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.gold.withAlpha(28),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.borderGold),
+                            ),
+                            child: Text(
+                              "${audio.narrationSpeed}x",
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  GestureDetector(
-                    onTap: () {
-                      HapticFeedback.lightImpact();
-                      notifier.stopSoundscape();
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withAlpha(22),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Icon(
-                        Icons.stop_rounded,
-                        size: 16,
-                        color: AppColors.textPrimary,
+                  Semantics(
+                    button: true,
+                    label: 'Stop sanctuary audio and narration',
+                    child: Tooltip(
+                      message: 'Stop audio',
+                      child: GestureDetector(
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          notifier.stopSoundscape();
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withAlpha(22),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Icon(
+                            Icons.stop_rounded,
+                            size: 16,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
                       ),
                     ),
                   ),

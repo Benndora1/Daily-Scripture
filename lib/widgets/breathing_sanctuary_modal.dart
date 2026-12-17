@@ -223,6 +223,7 @@ class _BreathingSanctuaryModalState
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Close breathing sanctuary',
                     icon: const Icon(
                       Icons.close,
                       size: 20,
@@ -305,6 +306,8 @@ class _BreathingSanctuaryModalState
                             scale: _isPlaying ? _phaseScale() : 1.0,
                             isActive: _isPlaying,
                             size: 168,
+                            semanticLabel:
+                                '${_phaseTitle()}, $_breathCount seconds. ${_phaseCaption()}',
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [

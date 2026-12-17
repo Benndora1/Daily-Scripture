@@ -95,6 +95,7 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                     ],
                   ),
                   IconButton(
+                    tooltip: 'Close calendar',
                     icon: const Icon(Icons.close, color: AppColors.textSecondary),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -107,6 +108,7 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
+                    tooltip: 'Previous month',
                     onPressed: _viewMonth > 1
                         ? () => setState(() => _viewMonth--)
                         : null,
@@ -117,6 +119,7 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                   ),
                   IconButton(
+                    tooltip: 'Next month',
                     onPressed: _viewMonth < 12
                         ? () => setState(() => _viewMonth++)
                         : null,

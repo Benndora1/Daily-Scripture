@@ -292,6 +292,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                       ),
                       const SizedBox(width: 6),
                       IconButton(
+                        tooltip: 'Close declaration studio',
                         onPressed: () => Navigator.pop(context),
                         style: IconButton.styleFrom(
                           backgroundColor: Colors.white.withAlpha(14),
@@ -677,6 +678,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                   Row(
                     children: [
                       IconButton(
+                        tooltip: 'Previous declaration',
                         onPressed: _currentIndex > 0
                             ? () {
                                 HapticFeedback.selectionClick();
@@ -731,6 +733,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                       ),
                       const SizedBox(width: 10),
                       IconButton(
+                        tooltip: 'Next declaration',
                         onPressed: _currentIndex < declarations.length - 1
                             ? () {
                                 HapticFeedback.selectionClick();

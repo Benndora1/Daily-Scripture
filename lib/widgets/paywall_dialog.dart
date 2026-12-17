@@ -25,6 +25,7 @@ class PaywallDialog extends ConsumerWidget {
               Align(
                 alignment: Alignment.topRight,
                 child: IconButton(
+                  tooltip: 'Close upgrade dialog',
                   icon: const Icon(Icons.close, size: 20, color: AppColors.textTertiary),
                   onPressed: () => Navigator.pop(context),
                 ),

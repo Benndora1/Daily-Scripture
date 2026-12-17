@@ -223,14 +223,22 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                     const SizedBox(height: 22),
 
                     // Animated Impeller GPU Shader Breathing Orb
-                    GestureDetector(
-                      onTap: _toggleInlineBreathing,
-                      child: SacredOrbShaderWidget(
-                        phaseColor: phaseColor,
-                        scale: _getOrbScale(),
-                        isActive: _breathingActive,
-                        size: 170,
-                        child: _breathingActive
+                    Semantics(
+                      button: true,
+                      label: _breathingActive
+                          ? '${_getPhaseLabel()}, $_breathCount seconds remaining. Tap to stop breathing exercise.'
+                          : 'Start 4-4-6 guided breathing exercise',
+                      child: GestureDetector(
+                        onTap: _toggleInlineBreathing,
+                        child: SacredOrbShaderWidget(
+                          phaseColor: phaseColor,
+                          scale: _getOrbScale(),
+                          isActive: _breathingActive,
+                          size: 170,
+                          semanticLabel: _breathingActive
+                              ? '${_getPhaseLabel()}, $_breathCount seconds'
+                              : 'Breathing sanctuary orb',
+                          child: _breathingActive
                             ? Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -259,6 +267,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                                   ),
                                 ],
                               ),
+                      ),
                       ),
                     ),
 
@@ -720,6 +729,9 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                             ),
                           ),
                           IconButton(
+                            tooltip: isExpanded
+                                ? 'Collapse reflection'
+                                : 'Expand reflection',
                             icon: Icon(
                               isExpanded
                                   ? Icons.keyboard_arrow_up_rounded

@@ -353,6 +353,7 @@ class PacksScreen extends ConsumerWidget {
                         ),
                       ),
                       IconButton(
+                        tooltip: 'Close pack details',
                         icon: const Icon(Icons.close, size: 20, color: AppColors.textTertiary),
                         onPressed: () => Navigator.pop(context),
                       ),

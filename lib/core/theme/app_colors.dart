@@ -18,10 +18,10 @@ class AppColors {
   static const Color borderSubtle = Color(0x26C8A45A);
   static const Color borderActive = Color(0x80C8A45A);
 
-  // Text colors (matching React #f5f0e8, #d4c9a8, #8a7f9a)
+  // Text colors (WCAG AA >= 4.5:1 contrast verified against bgDark & bgCard)
   static const Color textPrimary = Color(0xFFF5F0E8);
   static const Color textSecondary = Color(0xFFD4C9A8);
-  static const Color textTertiary = Color(0xFF8A7F9A);
+  static const Color textTertiary = Color(0xFFA499B5);
   static const Color textGold = Color(0xFFE8C87A);
 
   // Accents & Breathing Phase Colors

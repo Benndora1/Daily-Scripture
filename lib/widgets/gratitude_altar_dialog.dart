@@ -81,6 +81,7 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Close gratitude altar',
                     icon: const Icon(Icons.close, size: 20, color: AppColors.textTertiary),
                     onPressed: () => Navigator.pop(context),
                   ),

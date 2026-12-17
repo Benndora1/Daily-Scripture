@@ -1053,68 +1053,91 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                       const SizedBox(width: 8),
                       // Listen Audio Button
-                      GestureDetector(
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          audioNotifier.toggleDevotionalNarration(
-                            dayNumber: todayDevotional.dayNumber,
-                            title: todayDevotional.title,
-                          );
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: isNarrationPlaying
-                                ? AppColors.gold
-                                : Colors.white.withAlpha(16),
-                            borderRadius: BorderRadius.circular(15),
-                            border: Border.all(
-                              color: isNarrationPlaying
-                                  ? AppColors.goldLight
-                                  : Colors.white24,
+                      Semantics(
+                        button: true,
+                        label: isNarrationPlaying
+                            ? 'Pause devotional audio narration'
+                            : 'Listen to devotional audio narration',
+                        child: Tooltip(
+                          message: isNarrationPlaying
+                              ? 'Pause narration'
+                              : 'Listen to devotional',
+                          child: GestureDetector(
+                            onTap: () {
+                              HapticFeedback.lightImpact();
+                              audioNotifier.toggleDevotionalNarration(
+                                dayNumber: todayDevotional.dayNumber,
+                                title: todayDevotional.title,
+                              );
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: isNarrationPlaying
+                                    ? AppColors.gold
+                                    : Colors.white.withAlpha(16),
+                                borderRadius: BorderRadius.circular(15),
+                                border: Border.all(
+                                  color: isNarrationPlaying
+                                      ? AppColors.goldLight
+                                      : Colors.white24,
+                                ),
+                              ),
+                              child: Icon(
+                                isNarrationPlaying
+                                    ? Icons.pause_rounded
+                                    : Icons.headphones_rounded,
+                                size: 19,
+                                color: isNarrationPlaying
+                                    ? const Color(0xFF0C0A1A)
+                                    : AppColors.goldLight,
+                              ),
                             ),
-                          ),
-                          child: Icon(
-                            isNarrationPlaying
-                                ? Icons.pause_rounded
-                                : Icons.headphones_rounded,
-                            size: 19,
-                            color: isNarrationPlaying
-                                ? const Color(0xFF0C0A1A)
-                                : AppColors.goldLight,
                           ),
                         ),
                       ),
                       const SizedBox(width: 8),
                       // Mark Complete Toggle
-                      GestureDetector(
-                        onTap: () {
-                          HapticFeedback.mediumImpact();
-                          notifier.toggleDevotionalCompletion(
-                            todayDevotional.dayNumber,
-                          );
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: isCompleted
-                                ? AppColors.emerald.withAlpha(35)
-                                : Colors.white.withAlpha(16),
-                            borderRadius: BorderRadius.circular(15),
-                            border: Border.all(
-                              color: isCompleted
-                                  ? AppColors.emerald
-                                  : Colors.white24,
+                      Semantics(
+                        button: true,
+                        toggled: isCompleted,
+                        label: isCompleted
+                            ? 'Mark today devotional incomplete'
+                            : 'Mark today devotional complete',
+                        child: Tooltip(
+                          message: isCompleted
+                              ? 'Completed'
+                              : 'Mark devotional complete',
+                          child: GestureDetector(
+                            onTap: () {
+                              HapticFeedback.mediumImpact();
+                              notifier.toggleDevotionalCompletion(
+                                todayDevotional.dayNumber,
+                              );
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: isCompleted
+                                    ? AppColors.emerald.withAlpha(35)
+                                    : Colors.white.withAlpha(16),
+                                borderRadius: BorderRadius.circular(15),
+                                border: Border.all(
+                                  color: isCompleted
+                                      ? AppColors.emerald
+                                      : Colors.white24,
+                                ),
+                              ),
+                              child: Icon(
+                                isCompleted
+                                    ? Icons.verified_rounded
+                                    : Icons.check_circle_outline_rounded,
+                                size: 19,
+                                color: isCompleted
+                                    ? AppColors.emerald
+                                    : AppColors.textSecondary,
+                              ),
                             ),
-                          ),
-                          child: Icon(
-                            isCompleted
-                                ? Icons.verified_rounded
-                                : Icons.check_circle_outline_rounded,
-                            size: 19,
-                            color: isCompleted
-                                ? AppColors.emerald
-                                : AppColors.textSecondary,
                           ),
                         ),
                       ),

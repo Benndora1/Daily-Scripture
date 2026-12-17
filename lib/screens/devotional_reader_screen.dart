@@ -174,6 +174,7 @@ class _DevotionalReaderScreenState
                   child: CircleAvatar(
                     backgroundColor: Colors.black.withAlpha(150),
                     child: IconButton(
+                      tooltip: 'Go back',
                       icon: const Icon(
                         Icons.arrow_back_ios_new_rounded,
                         size: 16,
@@ -445,39 +446,51 @@ class _DevotionalReaderScreenState
                             ),
                             const SizedBox(width: 6),
                             // Ambient Worship Pad Toggle
-                            GestureDetector(
-                              onTap: () {
-                                HapticFeedback.lightImpact();
-                                if (isAmbientPlaying) {
-                                  audioNotifier.stopSoundscape();
-                                } else {
-                                  audioNotifier.toggleSoundscape(
-                                    soundscapesList.first,
-                                  );
-                                }
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 7,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: isAmbientPlaying
-                                      ? AppColors.emerald.withAlpha(32)
-                                      : Colors.white.withAlpha(12),
-                                  borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(
-                                    color: isAmbientPlaying
-                                        ? AppColors.emerald
-                                        : Colors.white12,
+                            Semantics(
+                              button: true,
+                              toggled: isAmbientPlaying,
+                              label: isAmbientPlaying
+                                  ? 'Stop ambient worship pad'
+                                  : 'Play ambient worship pad',
+                              child: Tooltip(
+                                message: isAmbientPlaying
+                                    ? 'Stop ambient pad'
+                                    : 'Play ambient pad',
+                                child: GestureDetector(
+                                  onTap: () {
+                                    HapticFeedback.lightImpact();
+                                    if (isAmbientPlaying) {
+                                      audioNotifier.stopSoundscape();
+                                    } else {
+                                      audioNotifier.toggleSoundscape(
+                                        soundscapesList.first,
+                                      );
+                                    }
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 7,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isAmbientPlaying
+                                          ? AppColors.emerald.withAlpha(32)
+                                          : Colors.white.withAlpha(12),
+                                      borderRadius: BorderRadius.circular(14),
+                                      border: Border.all(
+                                        color: isAmbientPlaying
+                                            ? AppColors.emerald
+                                            : Colors.white12,
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      Icons.spatial_audio_off_rounded,
+                                      size: 15,
+                                      color: isAmbientPlaying
+                                          ? AppColors.emerald
+                                          : AppColors.textSecondary,
+                                    ),
                                   ),
-                                ),
-                                child: Icon(
-                                  Icons.spatial_audio_off_rounded,
-                                  size: 15,
-                                  color: isAmbientPlaying
-                                      ? AppColors.emerald
-                                      : AppColors.textSecondary,
                                 ),
                               ),
                             ),
@@ -1176,6 +1189,7 @@ class _DevotionalReaderScreenState
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Reset stillness timer',
                       visualDensity: VisualDensity.compact,
                       onPressed: _resetContemplatioTimer,
                       icon: const Icon(

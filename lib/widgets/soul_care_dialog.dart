@@ -62,6 +62,7 @@ class SoulCareDialog extends ConsumerWidget {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Close soul care',
                     icon: const Icon(
                       Icons.close,
                       size: 20,

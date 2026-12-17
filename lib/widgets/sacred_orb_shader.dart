@@ -12,6 +12,7 @@ class SacredOrbShaderWidget extends StatefulWidget {
   final double scale;
   final bool isActive;
   final double size;
+  final String? semanticLabel;
   final Widget child;
 
   const SacredOrbShaderWidget({
@@ -20,6 +21,7 @@ class SacredOrbShaderWidget extends StatefulWidget {
     required this.scale,
     required this.isActive,
     this.size = 165,
+    this.semanticLabel,
     required this.child,
   });
 
@@ -71,10 +73,16 @@ class _SacredOrbShaderWidgetState extends State<SacredOrbShaderWidget>
   @override
   Widget build(BuildContext context) {
     final innerSize = widget.size * 0.72;
-    return SizedBox(
-      width: widget.size,
-      height: widget.size,
-      child: Stack(
+    return Semantics(
+      label: widget.semanticLabel ??
+          (widget.isActive
+              ? 'Guided breathing orb active'
+              : 'Guided breathing orb, tap to begin'),
+      liveRegion: widget.isActive,
+      child: SizedBox(
+        width: widget.size,
+        height: widget.size,
+        child: Stack(
         alignment: Alignment.center,
         children: [
           // Outer GPU Impeller Shader / Procedural Aura Halo
@@ -133,6 +141,7 @@ class _SacredOrbShaderWidgetState extends State<SacredOrbShaderWidget>
             ),
           ),
         ],
+      ),
       ),
     );
   }
