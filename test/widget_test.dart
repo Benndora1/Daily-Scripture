@@ -74,6 +74,43 @@ void main() {
     expect(container.read(appStateProvider).selectedDay, 366);
   });
 
+  test('DST-safe date math handles spring-forward and fall-back transitions', () async {
+    // 2026 US spring-forward: Mar 8 (23h day). Mar 7 -> Mar 8 -> Mar 9 must be 1 day each.
+    final beforeSpring = DateTime(2026, 3, 7, 23, 30);
+    final springDstDay = DateTime(2026, 3, 8, 23, 30);
+    final afterSpring = DateTime(2026, 3, 9, 0, 15);
+    expect(dayOfYearUtc(beforeSpring), 66);
+    expect(dayOfYearUtc(springDstDay), 67);
+    expect(dayOfYearUtc(afterSpring), 68);
+    expect(calendarDaysBetween(beforeSpring, springDstDay), 1);
+    expect(calendarDaysBetween(springDstDay, afterSpring), 1);
+
+    // 2026 US fall-back: Nov 1 (25h day). Oct 31 -> Nov 1 -> Nov 2 must be 1 day each.
+    final beforeFall = DateTime(2026, 10, 31, 22, 0);
+    final fallDstDay = DateTime(2026, 11, 1, 22, 0);
+    final afterFall = DateTime(2026, 11, 2, 1, 0);
+    expect(dayOfYearUtc(beforeFall), 304);
+    expect(dayOfYearUtc(fallDstDay), 305);
+    expect(dayOfYearUtc(afterFall), 306);
+    expect(calendarDaysBetween(beforeFall, fallDstDay), 1);
+    expect(calendarDaysBetween(fallDstDay, afterFall), 1);
+
+    // Verify streak increments seamlessly across spring-forward DST boundary.
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
+    addTearDown(container.dispose);
+
+    final notifier = container.read(appStateProvider.notifier);
+    notifier.toggleDevotionalCompletion(66, now: beforeSpring);
+    notifier.toggleDevotionalCompletion(67, now: springDstDay);
+    notifier.toggleDevotionalCompletion(68, now: afterSpring);
+    expect(container.read(appStateProvider).streak, 3);
+    expect(container.read(appStateProvider).longestStreak, 3);
+  });
+
   test('Synchronous startup hydration preserves saved preferences', () async {
     final saved = jsonEncode({
       'streak': 3,

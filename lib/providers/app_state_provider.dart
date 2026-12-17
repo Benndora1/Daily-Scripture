@@ -9,13 +9,27 @@ import '../core/constants/bible_translations.dart';
 import '../models/gratitude_entry.dart';
 import 'shared_preferences_provider.dart';
 
-int _dayOfYearFor(DateTime date) {
-  final startOfYear = DateTime(date.year, 1, 1);
-  return date.difference(startOfYear).inDays + 1;
+/// Computes the 1-based day of the year using UTC calendar dates so daylight
+/// saving time transitions (23-hour or 25-hour days) never cause off-by-one errors.
+int dayOfYearUtc(DateTime date) {
+  final utcDate = DateTime.utc(date.year, date.month, date.day);
+  final utcStart = DateTime.utc(date.year, 1, 1);
+  return utcDate.difference(utcStart).inDays + 1;
 }
 
+/// Returns the whole-day difference `later - earlier` using UTC midnight dates.
+int calendarDaysBetween(DateTime earlier, DateTime later) {
+  final utcEarlier = DateTime.utc(earlier.year, earlier.month, earlier.day);
+  final utcLater = DateTime.utc(later.year, later.month, later.day);
+  return utcLater.difference(utcEarlier).inDays;
+}
+
+int _dayOfYearFor(DateTime date) => dayOfYearUtc(date);
+
 String _formatDateKey(DateTime date) {
-  return DateFormat('yyyy-MM-dd').format(date);
+  return DateFormat('yyyy-MM-dd').format(
+    DateTime.utc(date.year, date.month, date.day),
+  );
 }
 
 DateTime? _parseDateKey(String? raw) {
@@ -23,7 +37,7 @@ DateTime? _parseDateKey(String? raw) {
   try {
     final parts = raw.split('-');
     if (parts.length != 3) return null;
-    return DateTime(
+    return DateTime.utc(
       int.parse(parts[0]),
       int.parse(parts[1]),
       int.parse(parts[2]),
@@ -209,8 +223,7 @@ class AppStateNotifier extends Notifier<AppState> {
       if (parsedLast == null) {
         effectiveStreak = 0;
       } else {
-        final todayDate = DateTime(now.year, now.month, now.day);
-        final dayGap = todayDate.difference(parsedLast).inDays;
+        final dayGap = calendarDaysBetween(parsedLast, now);
         if (dayGap > 1) {
           effectiveStreak = 0;
         }
@@ -320,7 +333,7 @@ class AppStateNotifier extends Notifier<AppState> {
 
     list.add(dayNumber);
     final current = now ?? DateTime.now();
-    final todayDate = DateTime(current.year, current.month, current.day);
+    final todayDate = DateTime.utc(current.year, current.month, current.day);
     final todayKey = _formatDateKey(todayDate);
 
     int nextStreak = state.streak;
@@ -328,7 +341,7 @@ class AppStateNotifier extends Notifier<AppState> {
     if (prevDate == null) {
       nextStreak = 1;
     } else {
-      final gap = todayDate.difference(prevDate).inDays;
+      final gap = calendarDaysBetween(prevDate, todayDate);
       if (gap == 0) {
         // Already completed a devotional today; preserve current streak (min 1).
         nextStreak = state.streak > 0 ? state.streak : 1;

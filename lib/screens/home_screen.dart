@@ -51,8 +51,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   ];
 
   int _todayDayOfYear() {
-    final now = DateTime.now();
-    return now.difference(DateTime(now.year, 1, 1)).inDays + 1;
+    return dayOfYearUtc(DateTime.now());
   }
 
   String _greetingSubtitle() {

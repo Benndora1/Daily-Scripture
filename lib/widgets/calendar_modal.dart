@@ -44,7 +44,9 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
   }
 
   int _dayOfYear(DateTime date) {
-    return date.difference(DateTime(date.year, 1, 1)).inDays + 1;
+    final utcDate = DateTime.utc(date.year, date.month, date.day);
+    final utcStart = DateTime.utc(date.year, 1, 1);
+    return utcDate.difference(utcStart).inDays + 1;
   }
 
   @override
