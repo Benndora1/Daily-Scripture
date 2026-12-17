@@ -12,6 +12,13 @@ import '../data/soundscapes_data.dart';
 import '../models/soundscape.dart';
 import 'app_state_provider.dart';
 
+class _ScriptSegment {
+  final int startOffset;
+  final String label;
+
+  const _ScriptSegment(this.startOffset, this.label);
+}
+
 class AudioState {
   final AmbientSoundscape? currentSoundscape;
   final bool isPlaying;
@@ -100,14 +107,16 @@ class AudioNotifier extends Notifier<AudioState> {
   final AudioPlayer _chimePlayer = AudioPlayer();
   final FlutterTts _tts = FlutterTts();
   Timer? _sleepTimer;
-  Timer? _narrationTimer;
+
+  String _activeScript = '';
+  int _ttsBaseOffset = 0;
+  List<_ScriptSegment> _segments = const [];
 
   @override
   AudioState build() {
     _initPlayer();
     ref.onDispose(() {
       _sleepTimer?.cancel();
-      _narrationTimer?.cancel();
       _stopTtsSafely();
       _player.dispose();
       _chimePlayer.dispose();
@@ -129,17 +138,77 @@ class AudioNotifier extends Notifier<AudioState> {
       await _tts.setSpeechRate(0.48);
       await _tts.setPitch(0.98);
       await _tts.setVolume(0.95);
+
+      _tts.setProgressHandler((String text, int start, int end, String word) {
+        if (!state.isNarrating || _activeScript.isEmpty) return;
+        final absoluteOffset = (_ttsBaseOffset + end).clamp(
+          0,
+          _activeScript.length,
+        );
+        final progress = (absoluteOffset / _activeScript.length).clamp(
+          0.0,
+          1.0,
+        );
+        final section = _sectionForOffset(absoluteOffset);
+        final elapsed = (progress * state.narrationTotalSeconds).round();
+        state = state.copyWith(
+          narrationProgress: progress,
+          narrationSection: section,
+          narrationElapsedSeconds: elapsed,
+        );
+      });
+
+      _tts.setCompletionHandler(() {
+        if (!state.isNarrating) return;
+        playSacredChime();
+        state = state.copyWith(
+          isNarrating: false,
+          narrationProgress: 1.0,
+          narrationSection: 'Completed · Amen',
+          narrationElapsedSeconds: state.narrationTotalSeconds,
+        );
+      });
     } catch (e) {
       debugPrint('FlutterTts init note: $e');
     }
   }
 
-  Future<void> _speakTtsSafely(String text) async {
+  String _sectionForOffset(int charOffset) {
+    if (_segments.isEmpty) return state.narrationSection;
+    var current = _segments.first.label;
+    for (final seg in _segments) {
+      if (charOffset >= seg.startOffset) {
+        current = seg.label;
+      } else {
+        break;
+      }
+    }
+    return current;
+  }
+
+  int _estimateDurationSeconds(String script, double speed) {
+    final words = script.trim().split(RegExp(r'\s+')).length;
+    final wordsPerSecond = (150.0 / 60.0) * speed;
+    return (words / wordsPerSecond).round().clamp(15, 600);
+  }
+
+  Future<void> _speakFromOffset(int offset) async {
+    if (_activeScript.isEmpty) return;
+    final clamped = offset.clamp(0, _activeScript.length);
+    // Snap to start of nearest word so TTS never begins mid-word.
+    var snapped = clamped;
+    if (snapped > 0 && snapped < _activeScript.length) {
+      final prevSpace = _activeScript.lastIndexOf(' ', snapped);
+      if (prevSpace != -1) snapped = prevSpace + 1;
+    }
+    _ttsBaseOffset = snapped;
+    final remaining = _activeScript.substring(snapped).trim();
+    if (remaining.isEmpty) return;
     try {
       await _tts.stop();
       final rate = (0.48 * state.narrationSpeed).clamp(0.25, 0.95);
       await _tts.setSpeechRate(rate);
-      await _tts.speak(text);
+      await _tts.speak(remaining);
     } catch (e) {
       debugPrint('FlutterTts speak note: $e');
     }
@@ -153,7 +222,7 @@ class AudioNotifier extends Notifier<AudioState> {
     }
   }
 
-  String _buildDevotionalNarrationScript(int dayNumber) {
+  void _prepareDevotionalScript(int dayNumber) {
     final dev = getDevotionalForDay(dayNumber);
     final translation = ref.read(appStateProvider).preferredTranslation;
     final verseText = getLocalizedVerseText(
@@ -165,12 +234,30 @@ class AudioNotifier extends Notifier<AudioState> {
         .take(3)
         .map((d) => d.text)
         .join(' ');
-    return 'Day ${dev.dayNumber}. ${dev.title}. '
-        'Key scripture from ${dev.keyVerse.reference}. $verseText '
-        '${dev.reflection.intro} ${dev.reflection.paragraphs.join(' ')} '
-        '${dev.reflection.closingThought} '
-        'Let us pray. ${dev.prayer.text} '
-        'Speak life declarations. $declarationsText';
+
+    final buf = StringBuffer();
+    final segs = <_ScriptSegment>[];
+
+    segs.add(_ScriptSegment(buf.length, 'Key Scripture'));
+    buf.write(
+      'Day ${dev.dayNumber}. ${dev.title}. '
+      'Key scripture from ${dev.keyVerse.reference}. $verseText ',
+    );
+
+    segs.add(_ScriptSegment(buf.length, 'Exposition & Reflection'));
+    buf.write(
+      '${dev.reflection.intro} ${dev.reflection.paragraphs.join(' ')} '
+      '${dev.reflection.closingThought} ',
+    );
+
+    segs.add(_ScriptSegment(buf.length, 'Closing Prayer'));
+    buf.write('Let us pray. ${dev.prayer.text} ');
+
+    segs.add(_ScriptSegment(buf.length, 'Speak Life Declarations'));
+    buf.write('Speak life declarations. $declarationsText');
+
+    _activeScript = buf.toString();
+    _segments = segs;
   }
 
   /// Plays a crystalline harmonic chime synthesized in a background isolate.
@@ -237,7 +324,6 @@ class AudioNotifier extends Notifier<AudioState> {
 
   Future<void> stopSoundscape() async {
     _sleepTimer?.cancel();
-    _narrationTimer?.cancel();
     await _stopTtsSafely();
     try {
       await _player.stop();
@@ -287,51 +373,11 @@ class AudioNotifier extends Notifier<AudioState> {
     state = state.copyWith(clearSleepTimer: true);
   }
 
-  void _startNarrationCadenceTimer() {
-    _narrationTimer?.cancel();
-    _narrationTimer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
-      if (!state.isNarrating) {
-        timer.cancel();
-        return;
-      }
-      final step = (0.5 * state.narrationSpeed) / state.narrationTotalSeconds;
-      final nextProgress = (state.narrationProgress + step).clamp(0.0, 1.0);
-      final elapsed = (nextProgress * state.narrationTotalSeconds).round();
-
-      String section = 'Key Scripture';
-      if (nextProgress >= 0.78) {
-        section = 'Speak Life Declarations';
-      } else if (nextProgress >= 0.60) {
-        section = 'Closing Prayer';
-      } else if (nextProgress >= 0.18) {
-        section = 'Exposition & Reflection';
-      }
-
-      if (nextProgress >= 1.0) {
-        timer.cancel();
-        playSacredChime();
-        state = state.copyWith(
-          isNarrating: false,
-          narrationProgress: 1.0,
-          narrationSection: 'Completed · Amen',
-          narrationElapsedSeconds: state.narrationTotalSeconds,
-        );
-      } else {
-        state = state.copyWith(
-          narrationProgress: nextProgress,
-          narrationSection: section,
-          narrationElapsedSeconds: elapsed,
-        );
-      }
-    });
-  }
-
   void toggleDevotionalNarration({
     required int dayNumber,
     required String title,
   }) {
     if (state.activeNarrationDay == dayNumber && state.isNarrating) {
-      _narrationTimer?.cancel();
       _stopTtsSafely();
       state = state.copyWith(
         isNarrating: false,
@@ -342,58 +388,67 @@ class AudioNotifier extends Notifier<AudioState> {
       if (!state.isPlaying) {
         playSoundscapeById('heavenly_pad');
       }
+      _prepareDevotionalScript(dayNumber);
+      final totalSeconds = _estimateDurationSeconds(
+        _activeScript,
+        state.narrationSpeed,
+      );
       final resetProgress =
           state.activeNarrationDay != dayNumber || state.narrationProgress >= 1.0;
+      final startProgress = resetProgress ? 0.0 : state.narrationProgress;
+      final startOffset = (startProgress * _activeScript.length).round();
+
       state = state.copyWith(
         isNarrating: true,
         activeNarrationDay: dayNumber,
         activeNarrationTitle: "Day $dayNumber · $title",
-        narrationProgress: resetProgress ? 0.0 : state.narrationProgress,
-        narrationElapsedSeconds:
-            resetProgress ? 0 : state.narrationElapsedSeconds,
-        narrationSection: resetProgress ? 'Key Scripture' : state.narrationSection,
+        narrationProgress: startProgress,
+        narrationElapsedSeconds: (startProgress * totalSeconds).round(),
+        narrationTotalSeconds: totalSeconds,
+        narrationSection: _sectionForOffset(startOffset),
       );
-      _speakTtsSafely(_buildDevotionalNarrationScript(dayNumber));
-      _startNarrationCadenceTimer();
+      _speakFromOffset(startOffset);
     }
   }
 
   void seekNarration(double progress) {
     final clamped = progress.clamp(0.0, 1.0);
-    String section = 'Key Scripture';
-    if (clamped >= 0.78) {
-      section = 'Speak Life Declarations';
-    } else if (clamped >= 0.60) {
-      section = 'Closing Prayer';
-    } else if (clamped >= 0.18) {
-      section = 'Exposition & Reflection';
-    }
+    final charOffset = (clamped * _activeScript.length).round();
+    final section = _sectionForOffset(charOffset);
     state = state.copyWith(
       narrationProgress: clamped,
       narrationSection: section,
       narrationElapsedSeconds: (clamped * state.narrationTotalSeconds).round(),
     );
+    if (state.isNarrating && _activeScript.isNotEmpty) {
+      _speakFromOffset(charOffset);
+    }
   }
 
   void toggleBedtimeStory(String title) {
     if (state.activeNarrationTitle == title && state.isNarrating) {
-      _narrationTimer?.cancel();
       _stopTtsSafely();
       state = state.copyWith(isNarrating: false, clearNarrationTitle: true);
     } else {
       if (!state.isPlaying) {
         playSoundscapeById('heavenly_pad');
       }
+      _activeScript =
+          'Be still, and know that I am God. Rest peacefully tonight in His presence. $title.';
+      _segments = const [_ScriptSegment(0, 'Sacred Sleep Story')];
+      final totalSeconds = _estimateDurationSeconds(
+        _activeScript,
+        state.narrationSpeed,
+      );
       state = state.copyWith(
         isNarrating: true,
         activeNarrationTitle: title,
         narrationProgress: 0.0,
+        narrationElapsedSeconds: 0,
+        narrationTotalSeconds: totalSeconds,
         narrationSection: 'Sacred Sleep Story',
       );
-      _speakTtsSafely(
-        'Be still, and know that I am God. Rest peacefully tonight in His presence. $title.',
-      );
-      _startNarrationCadenceTimer();
+      _speakFromOffset(0);
     }
   }
 
@@ -401,21 +456,33 @@ class AudioNotifier extends Notifier<AudioState> {
     final next = !state.isNarrating;
     state = state.copyWith(isNarrating: next);
     if (next) {
-      if (state.activeNarrationDay != null) {
-        _speakTtsSafely(_buildDevotionalNarrationScript(state.activeNarrationDay!));
+      if (_activeScript.isEmpty && state.activeNarrationDay != null) {
+        _prepareDevotionalScript(state.activeNarrationDay!);
       }
-      _startNarrationCadenceTimer();
+      final offset = (state.narrationProgress * _activeScript.length).round();
+      _speakFromOffset(offset);
     } else {
-      _narrationTimer?.cancel();
       _stopTtsSafely();
     }
   }
 
   void setNarrationSpeed(double speed) {
-    state = state.copyWith(narrationSpeed: speed);
-    try {
-      _tts.setSpeechRate((0.48 * speed).clamp(0.25, 0.95));
-    } catch (_) {}
+    final totalSeconds = _activeScript.isEmpty
+        ? state.narrationTotalSeconds
+        : _estimateDurationSeconds(_activeScript, speed);
+    state = state.copyWith(
+      narrationSpeed: speed,
+      narrationTotalSeconds: totalSeconds,
+      narrationElapsedSeconds: (state.narrationProgress * totalSeconds).round(),
+    );
+    if (state.isNarrating && _activeScript.isNotEmpty) {
+      final offset = (state.narrationProgress * _activeScript.length).round();
+      _speakFromOffset(offset);
+    } else {
+      try {
+        _tts.setSpeechRate((0.48 * speed).clamp(0.25, 0.95));
+      } catch (_) {}
+    }
   }
 
   void cycleNarrationSpeed() {
