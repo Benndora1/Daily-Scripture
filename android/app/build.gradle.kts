@@ -14,7 +14,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.dailydevotional.app.daily_devotional_app"
+    namespace = "com.speaklife.devotional"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -25,8 +25,7 @@ android {
     }
 
     defaultConfig {
-        // Pending user confirmation before switching to "com.speaklife.devotional".
-        applicationId = "com.dailydevotional.app.daily_devotional_app"
+        applicationId = "com.speaklife.devotional"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

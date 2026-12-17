@@ -1,4 +1,4 @@
-package com.dailydevotional.app.daily_devotional_app
+package com.speaklife.devotional
 
 import io.flutter.embedding.android.FlutterActivity
 
