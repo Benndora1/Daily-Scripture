@@ -1,54 +1,113 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+
 import 'app_colors.dart';
 import 'theme_model.dart';
 
+/// Centralized typography & Material 3 theme using bundled offline font assets:
+/// - `DMSerifDisplay` for display & headline titles
+/// - `Lora` for scripture & devotional reading text (>= 17sp, 1.6 line height)
+/// - `InstrumentSans` for UI labels, controls, and body copy
+///
+/// Type scale (no size below 12):
+/// display 32 · headline 24 · title 20 · titleSmall/reading 17 ·
+/// body 16 · bodySmall 14 · label 13 · caption 12
 class AppTheme {
+  static const String displayFont = 'DMSerifDisplay';
+  static const String readingFont = 'Lora';
+  static const String uiFont = 'InstrumentSans';
+
   static ThemeData getTheme(AppThemeOption themeOption) {
     final textTheme = TextTheme(
-      displayLarge: GoogleFonts.dmSerifDisplay(
+      displayLarge: const TextStyle(
+        fontFamily: displayFont,
         fontSize: 32,
+        height: 1.18,
         fontWeight: FontWeight.w400,
         color: AppColors.textPrimary,
         letterSpacing: -0.3,
       ),
-      displayMedium: GoogleFonts.dmSerifDisplay(
-        fontSize: 26,
+      displayMedium: const TextStyle(
+        fontFamily: displayFont,
+        fontSize: 24,
+        height: 1.22,
         fontWeight: FontWeight.w400,
         color: AppColors.textPrimary,
         letterSpacing: -0.2,
       ),
-      titleLarge: GoogleFonts.dmSerifDisplay(
+      headlineMedium: const TextStyle(
+        fontFamily: displayFont,
+        fontSize: 24,
+        height: 1.22,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimary,
+        letterSpacing: -0.2,
+      ),
+      titleLarge: TextStyle(
+        fontFamily: displayFont,
         fontSize: 20,
+        height: 1.28,
         fontWeight: FontWeight.w400,
         color: themeOption.primaryAccent,
       ),
-      titleMedium: GoogleFonts.instrumentSans(
-        fontSize: 16,
+      titleMedium: const TextStyle(
+        fontFamily: uiFont,
+        fontSize: 17,
+        height: 1.35,
         fontWeight: FontWeight.w600,
         color: AppColors.textPrimary,
       ),
-      bodyLarge: GoogleFonts.instrumentSans(
-        fontSize: 16,
+      // Devotional reading & scripture serif style (17sp, 1.6 line height)
+      titleSmall: const TextStyle(
+        fontFamily: readingFont,
+        fontSize: 17,
         height: 1.6,
         fontWeight: FontWeight.w400,
         color: AppColors.textPrimary,
       ),
-      bodyMedium: GoogleFonts.instrumentSans(
-        fontSize: 14,
+      bodyLarge: const TextStyle(
+        fontFamily: uiFont,
+        fontSize: 16,
         height: 1.5,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textPrimary,
+      ),
+      bodyMedium: const TextStyle(
+        fontFamily: uiFont,
+        fontSize: 14,
+        height: 1.45,
         fontWeight: FontWeight.w400,
         color: AppColors.textSecondary,
       ),
-      bodySmall: GoogleFonts.instrumentSans(
-        fontSize: 12,
+      bodySmall: const TextStyle(
+        fontFamily: uiFont,
+        fontSize: 14,
+        height: 1.45,
         fontWeight: FontWeight.w400,
         color: AppColors.textTertiary,
       ),
-      labelLarge: GoogleFonts.instrumentSans(
-        fontSize: 14,
+      labelLarge: const TextStyle(
+        fontFamily: uiFont,
+        fontSize: 13,
+        height: 1.3,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.4,
+        letterSpacing: 0.3,
+        color: AppColors.textPrimary,
+      ),
+      labelMedium: const TextStyle(
+        fontFamily: uiFont,
+        fontSize: 13,
+        height: 1.3,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.3,
+        color: AppColors.textSecondary,
+      ),
+      labelSmall: const TextStyle(
+        fontFamily: uiFont,
+        fontSize: 12,
+        height: 1.3,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.2,
+        color: AppColors.textTertiary,
       ),
     );
 
@@ -56,7 +115,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: themeOption.gradient.first,
-      fontFamily: GoogleFonts.instrumentSans().fontFamily,
+      fontFamily: uiFont,
       colorScheme: ColorScheme.dark(
         primary: themeOption.primaryAccent,
         secondary: AppColors.goldLight,
@@ -75,8 +134,16 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.black.withAlpha(80),
-        hintStyle: GoogleFonts.instrumentSans(color: AppColors.textTertiary, fontSize: 14),
-        labelStyle: GoogleFonts.instrumentSans(color: AppColors.textSecondary, fontSize: 13),
+        hintStyle: const TextStyle(
+          fontFamily: uiFont,
+          color: AppColors.textTertiary,
+          fontSize: 14,
+        ),
+        labelStyle: const TextStyle(
+          fontFamily: uiFont,
+          color: AppColors.textSecondary,
+          fontSize: 13,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AppColors.borderGold, width: 0.8),

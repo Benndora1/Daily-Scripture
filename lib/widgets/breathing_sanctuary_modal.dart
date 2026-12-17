@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
 import '../data/soundscapes_data.dart';
 import '../data/spiritual_awakening_data.dart';
@@ -191,12 +190,7 @@ class _BreathingSanctuaryModalState
                           children: [
                             Text(
                               'CHRISTIAN CONTEMPLATION',
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.2,
-                                color: AppColors.gold,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
                             ),
                             const SizedBox(width: 8),
                             Container(
@@ -211,7 +205,7 @@ class _BreathingSanctuaryModalState
                               child: Text(
                                 selectedMed.duration,
                                 style: const TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   color: AppColors.textSecondary,
                                 ),
                               ),
@@ -221,10 +215,7 @@ class _BreathingSanctuaryModalState
                         const SizedBox(height: 2),
                         Text(
                           selectedMed.title,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 17,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -287,13 +278,9 @@ class _BreathingSanctuaryModalState
                             const SizedBox(width: 5),
                             Text(
                               med.badge,
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: isSelected
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: isSelected
                                     ? Colors.black
-                                    : AppColors.textSecondary,
-                              ),
+                                    : AppColors.textSecondary),
                             ),
                           ],
                         ),
@@ -323,10 +310,7 @@ class _BreathingSanctuaryModalState
                               children: [
                                 Text(
                                   '$_breathCount',
-                                  style: GoogleFonts.dmSerifDisplay(
-                                    fontSize: 34,
-                                    color: phaseColor,
-                                  ),
+                                  style: Theme.of(context).textTheme.displayLarge?.copyWith(color: phaseColor),
                                 ),
                                 const SizedBox(height: 2),
                                 Container(
@@ -340,12 +324,7 @@ class _BreathingSanctuaryModalState
                                   ),
                                   child: Text(
                                     _phaseTitle(),
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.0,
-                                      color: AppColors.textPrimary,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.0, color: AppColors.textPrimary),
                                   ),
                                 ),
                               ],
@@ -354,11 +333,7 @@ class _BreathingSanctuaryModalState
                           const SizedBox(height: 12),
                           Text(
                             _phaseCaption(),
-                            style: GoogleFonts.lora(
-                              fontSize: 13,
-                              fontStyle: FontStyle.italic,
-                              color: phaseColor,
-                            ),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: phaseColor),
                           ),
                           const SizedBox(height: 6),
                           // Phase Legend Pills
@@ -388,7 +363,7 @@ class _BreathingSanctuaryModalState
                             label: Text(
                               _isPlaying ? 'Pause Pacer' : 'Resume Pacer',
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 color: AppColors.textTertiary,
                               ),
                             ),
@@ -408,29 +383,17 @@ class _BreathingSanctuaryModalState
                               children: [
                                 Text(
                                   'STEP ${_stepIndex + 1} OF ${selectedMed.steps.length} • ${currentStep.phase.toUpperCase()}',
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 1.0,
-                                    color: AppColors.gold,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.0, color: AppColors.gold),
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
                                   currentStep.title,
-                                  style: GoogleFonts.dmSerifDisplay(
-                                    fontSize: 18,
-                                    color: AppColors.textPrimary,
-                                  ),
+                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
                                   currentStep.guidance,
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 13,
-                                    height: 1.5,
-                                    color: AppColors.textSecondary,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
                                 ),
                               ],
                             ),
@@ -461,40 +424,23 @@ class _BreathingSanctuaryModalState
                                   children: [
                                     Text(
                                       '✦ DIVINE WORD ANCHOR',
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.gold,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold),
                                     ),
                                     Text(
                                       selectedMed.scriptureReference,
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.goldLight,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
                                   '“${selectedMed.scriptureVerse}”',
-                                  style: GoogleFonts.lora(
-                                    fontSize: 13,
-                                    fontStyle: FontStyle.italic,
-                                    height: 1.45,
-                                    color: AppColors.textPrimary,
-                                  ),
+                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textPrimary),
                                 ),
                                 const Divider(color: Colors.white12, height: 18),
                                 Text(
                                   '${rhythmVerse.emoji} ${rhythmVerse.badge} (${rhythmVerse.reference}): “${rhythmVerse.verse}”',
-                                  style: GoogleFonts.lora(
-                                    fontSize: 11.5,
-                                    fontStyle: FontStyle.italic,
-                                    color: AppColors.textSecondary,
-                                  ),
+                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textSecondary),
                                 ),
                               ],
                             ),
@@ -518,7 +464,7 @@ class _BreathingSanctuaryModalState
                                 const Text(
                                   '🎵 Ambient:',
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     color: AppColors.textTertiary,
                                   ),
                                 ),
@@ -554,7 +500,7 @@ class _BreathingSanctuaryModalState
                                               child: Text(
                                                 '${s.emoji} ${s.name.split(' ').last}',
                                                 style: TextStyle(
-                                                  fontSize: 10,
+                                                  fontSize: 12,
                                                   fontWeight: FontWeight.w700,
                                                   color: active
                                                       ? Colors.black
@@ -581,10 +527,7 @@ class _BreathingSanctuaryModalState
                             const SizedBox(height: 10),
                             Text(
                               'Sacred Communion Complete',
-                              style: GoogleFonts.dmSerifDisplay(
-                                fontSize: 22,
-                                color: AppColors.textPrimary,
-                              ),
+                              style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                             ),
                             const SizedBox(height: 6),
                             Text(
@@ -607,20 +550,12 @@ class _BreathingSanctuaryModalState
                                 children: [
                                   Text(
                                     'HIGHER SELF AFFIRMATION',
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.gold,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold),
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
                                     '“${selectedMed.affirmation}”',
-                                    style: GoogleFonts.lora(
-                                      fontSize: 15,
-                                      fontStyle: FontStyle.italic,
-                                      color: AppColors.textPrimary,
-                                    ),
+                                    style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textPrimary),
                                     textAlign: TextAlign.center,
                                   ),
                                 ],
@@ -732,7 +667,7 @@ class _BreathingSanctuaryModalState
         Text(
           label,
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: active ? FontWeight.w700 : FontWeight.w400,
             color: active ? color : AppColors.textTertiary,
           ),

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../core/theme/app_colors.dart';
@@ -291,12 +290,7 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                                       const SizedBox(width: 5),
                                       Text(
                                         "SPEAK LIFE",
-                                        style: GoogleFonts.instrumentSans(
-                                          fontSize: 9.5,
-                                          fontWeight: FontWeight.w800,
-                                          letterSpacing: 1.4,
-                                          color: bgStyle.accent,
-                                        ),
+                                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.4, color: bgStyle.accent),
                                       ),
                                     ],
                                   ),
@@ -312,11 +306,7 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                                   ),
                                   child: Text(
                                     "Day ${widget.devotional.dayNumber}",
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.white70,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: Colors.white70),
                                   ),
                                 ),
                               ],
@@ -335,18 +325,13 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                             // Main Scripture / Declaration Text
                             Text(
                               "“$verseText”",
-                              style: GoogleFonts.dmSerifDisplay(
-                                fontSize: 22,
-                                height: 1.38,
-                                color: Colors.white,
-                                shadows: const [
+                              style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Colors.white, shadows: const [
                                   Shadow(
                                     color: Colors.black87,
                                     blurRadius: 12,
                                     offset: Offset(0, 2),
                                   ),
-                                ],
-                              ),
+                                ]),
                             ),
 
                             const SizedBox(height: 18),
@@ -363,12 +348,7 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                                 Expanded(
                                   child: Text(
                                     verseRef.toUpperCase(),
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.2,
-                                      color: bgStyle.accent,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: bgStyle.accent),
                                   ),
                                 ),
                               ],
@@ -391,21 +371,13 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                                     widget.devotional.title,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.lora(
-                                      fontSize: 12.5,
-                                      fontStyle: FontStyle.italic,
-                                      color: Colors.white.withAlpha(210),
-                                    ),
+                                    style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: Colors.white.withAlpha(210)),
                                   ),
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
                                   widget.devotional.theme,
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: bgStyle.accent,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: bgStyle.accent),
                                 ),
                               ],
                             ),
@@ -436,21 +408,13 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                     children: [
                       Text(
                         "PICTURE BACKGROUND",
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.2,
-                          color: AppColors.gold,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.gold),
                       ),
                       Text(
                         state.isPremium
                             ? "All 7 Scenic Photos Unlocked"
                             : "3 Free · 4 Pro Scenic Photos",
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 10.5,
-                          color: AppColors.textSecondary,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -514,13 +478,9 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                                 ],
                                 Text(
                                   item.name,
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: isSelected
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: isSelected
                                         ? const Color(0xFF0C0A1A)
-                                        : AppColors.textPrimary,
-                                  ),
+                                        : AppColors.textPrimary),
                                 ),
                                 if (item.isProOnly) ...[
                                   const SizedBox(width: 5),
@@ -537,13 +497,9 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                                     ),
                                     child: Text(
                                       "PRO",
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 8,
-                                        fontWeight: FontWeight.w800,
-                                        color: isSelected
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: isSelected
                                             ? const Color(0xFF0C0A1A)
-                                            : AppColors.goldLight,
-                                      ),
+                                            : AppColors.goldLight),
                                     ),
                                   ),
                                 ],
@@ -576,9 +532,7 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                     onPressed: () => Navigator.pop(context),
                     child: Text(
                       "Close",
-                      style: GoogleFonts.instrumentSans(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -608,10 +562,7 @@ class _StoryCardDialogState extends ConsumerState<StoryCardDialog> {
                       _isSharing
                           ? "Preparing Picture..."
                           : "Share Picture Verse",
-                      style: GoogleFonts.instrumentSans(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13.5,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     onPressed: _isSharing
                         ? null

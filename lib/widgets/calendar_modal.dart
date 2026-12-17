@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
 import '../data/devotionals_data.dart';
 import '../providers/app_state_provider.dart';
@@ -87,19 +86,11 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                     children: [
                       Text(
                         'CALENDAR',
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.4,
-                          color: AppColors.gold,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.4, color: AppColors.gold),
                       ),
                       Text(
                         '365 Days of Devotion',
-                        style: GoogleFonts.dmSerifDisplay(
-                          fontSize: 22,
-                          color: AppColors.textPrimary,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                       ),
                     ],
                   ),
@@ -123,10 +114,7 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                   ),
                   Text(
                     '${_monthNames[_viewMonth - 1]} $_viewYear',
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 18,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                   ),
                   IconButton(
                     onPressed: _viewMonth < 12
@@ -147,7 +135,7 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                           child: Text(
                             d,
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: AppColors.textTertiary,
                             ),
                           ),
@@ -253,17 +241,13 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                               children: [
                                 Text(
                                   'DAY ${state.selectedDay} • ${selectedDev.theme.toUpperCase()}',
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.gold,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold),
                                 ),
                                 if (isSelectedDone)
                                   const Text(
                                     'Completed ✓',
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.emerald,
                                     ),
@@ -273,19 +257,12 @@ class _CalendarModalState extends ConsumerState<CalendarModal> {
                             const SizedBox(height: 6),
                             Text(
                               selectedDev.title,
-                              style: GoogleFonts.dmSerifDisplay(
-                                fontSize: 19,
-                                color: AppColors.textPrimary,
-                              ),
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               '“${selectedDev.keyVerse.text}” — ${selectedDev.keyVerse.reference}',
-                              style: GoogleFonts.lora(
-                                fontSize: 12,
-                                fontStyle: FontStyle.italic,
-                                color: AppColors.textSecondary,
-                              ),
+                              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textSecondary),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),

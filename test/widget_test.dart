@@ -2,9 +2,20 @@ import 'dart:convert';
 
 import 'package:daily_devotional_app/core/audio/soundscape_synthesizer.dart';
 import 'package:daily_devotional_app/core/constants/bible_translations.dart';
+import 'package:daily_devotional_app/core/theme/app_theme.dart';
+import 'package:daily_devotional_app/core/theme/theme_model.dart';
+import 'package:daily_devotional_app/data/devotionals_data.dart';
 import 'package:daily_devotional_app/main.dart';
 import 'package:daily_devotional_app/providers/app_state_provider.dart';
 import 'package:daily_devotional_app/providers/shared_preferences_provider.dart';
+import 'package:daily_devotional_app/screens/devotional_reader_screen.dart';
+import 'package:daily_devotional_app/screens/favorites_screen.dart';
+import 'package:daily_devotional_app/screens/home_screen.dart';
+import 'package:daily_devotional_app/screens/packs_screen.dart';
+import 'package:daily_devotional_app/screens/prayer_wall_screen.dart';
+import 'package:daily_devotional_app/screens/profile_screen.dart';
+import 'package:daily_devotional_app/screens/sanctuary_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -200,5 +211,71 @@ void main() {
     final chime = await SoundscapeSynthesizer.getSacredChimeWavAsync();
     expect(chime.length, greaterThan(44));
     expect(String.fromCharCodes(chime.sublist(0, 4)), equals('RIFF'));
+  });
+
+  testWidgets('All main screens survive 1.3x system text scaling without overflow', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final theme = AppTheme.getTheme(AppThemes.getById('obsidian_gold'));
+
+    final screens = <String, Widget>{
+      'HomeScreen': const HomeScreen(),
+      'PrayerWallScreen': const PrayerWallScreen(),
+      'SanctuaryScreen': const SanctuaryScreen(),
+      'PacksScreen': const PacksScreen(),
+      'FavoritesScreen': const FavoritesScreen(),
+      'ProfileScreen': const ProfileScreen(),
+      'DevotionalReaderScreen': DevotionalReaderScreen(
+        devotional: getDevotionalForDay(1),
+      ),
+    };
+
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final allFailures = <String>[];
+    for (final entry in screens.entries) {
+      final errors = <FlutterErrorDetails>[];
+      final oldHandler = FlutterError.onError;
+      FlutterError.onError = (details) {
+        errors.add(details);
+      };
+      try {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+            child: MaterialApp(
+              theme: theme,
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: const TextScaler.linear(1.3),
+                ),
+                child: child!,
+              ),
+              home: entry.value,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+      } finally {
+        FlutterError.onError = oldHandler;
+      }
+
+      final overflowErrors = errors
+          .where((e) => e.exceptionAsString().contains('overflowed'))
+          .toList();
+      if (overflowErrors.isNotEmpty) {
+        final locs = overflowErrors.map((e) {
+          final m = RegExp(r'lib/[^\s\n]+:\d+:\d+').firstMatch(e.toString());
+          return m?.group(0) ?? e.exceptionAsString();
+        }).toSet();
+        allFailures.add('${entry.key}: ${locs.join(", ")}');
+      }
+    }
+    expect(allFailures, isEmpty, reason: allFailures.join('\n'));
   });
 }

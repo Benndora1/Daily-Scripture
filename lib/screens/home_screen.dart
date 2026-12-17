@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../core/constants/bible_translations.dart';
@@ -300,12 +299,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       "${_greetingSubtitle()} · ${formattedDate.toUpperCase()}",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.2,
-                        color: AppColors.gold,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.gold),
                     ),
                   ),
                 ],
@@ -315,11 +309,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 "Speak Life",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 28,
-                  letterSpacing: -0.3,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.displayLarge?.copyWith(letterSpacing: -0.3, color: AppColors.textPrimary),
               ),
             ],
           ),
@@ -352,11 +342,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 const SizedBox(width: 4),
                 Text(
                   "${state.streak}d",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.goldLight,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
                 ),
               ],
             ),
@@ -388,11 +374,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   const SizedBox(width: 3),
                   Text(
                     "$savedTotalCount",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                   ),
                 ],
               ],
@@ -437,13 +419,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 const SizedBox(width: 4),
                 Text(
                   state.isPremium ? "PRO" : "UPGRADE",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                    color: state.isPremium
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: state.isPremium
                         ? AppColors.emerald
-                        : AppColors.goldLight,
-                  ),
+                        : AppColors.goldLight),
                 ),
               ],
             ),
@@ -476,10 +454,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     "Viewing Day ${state.selectedDay} of 365",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 11,
-                      color: AppColors.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                   ),
                 ),
                 GestureDetector(
@@ -499,11 +474,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     child: Text(
                       "Back to Today →",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.goldLight,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                     ),
                   ),
                 ),
@@ -553,23 +524,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     children: [
                       Text(
                         weekdayStr,
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 8.5,
-                          fontWeight: FontWeight.w800,
-                          color: isSelected
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: isSelected
                               ? const Color(0xFF0C0A1A)
-                              : AppColors.textTertiary,
-                        ),
+                              : AppColors.textTertiary),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         "$dayNum",
-                        style: GoogleFonts.dmSerifDisplay(
-                          fontSize: 14,
-                          color: isSelected
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(color: isSelected
                               ? const Color(0xFF0C0A1A)
-                              : AppColors.textPrimary,
-                        ),
+                              : AppColors.textPrimary),
                       ),
                       const SizedBox(height: 3),
                       Container(
@@ -668,17 +632,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: active
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: active
                         ? (isProTab
                               ? const Color(0xFF0C0A1A)
                               : AppColors.textPrimary)
                         : (isProTab
                               ? AppColors.goldLight
-                              : AppColors.textSecondary),
-                  ),
+                              : AppColors.textSecondary)),
                 ),
               ),
             ],
@@ -695,28 +655,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }) {
     return Row(
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-            color: color.withAlpha(24),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: color.withAlpha(90)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 12, color: color),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 9.5,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.1,
-                  color: color,
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: color.withAlpha(24),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: color.withAlpha(90)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 12, color: color),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: color),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         const SizedBox(width: 10),
@@ -825,12 +786,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                               child: Text(
                                 "DAY ${todayDevotional.dayNumber} · ${todayDevotional.theme.toUpperCase()}",
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 1.0,
-                                  color: AppColors.goldLight,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.0, color: AppColors.goldLight),
                               ),
                             ),
                             Container(
@@ -845,11 +801,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                               child: Text(
                                 todayDevotional.readTime,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.textSecondary,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                               ),
                             ),
                           ],
@@ -887,11 +839,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               const SizedBox(width: 4),
                               Text(
                                 "Share Picture",
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.goldLight,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                               ),
                             ],
                           ),
@@ -946,20 +894,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       children: [
                         Text(
                           todayDevotional.title,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 26,
-                            height: 1.15,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                         ),
                         const SizedBox(height: 6),
                         Text(
                           todayDevotional.subtitle,
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 13,
-                            height: 1.4,
-                            color: AppColors.textSecondary,
-                          ),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -996,12 +936,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                       "EVENING EXAMEN & NIGHT SCRIPTURE",
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 9.5,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 1.1,
-                                        color: const Color(0xFFA5B4FC),
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: const Color(0xFFA5B4FC)),
                                     ),
                                   ),
                                 ],
@@ -1009,48 +944,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               const SizedBox(height: 8),
                               Text(
                                 todayDevotional.eveningExamen.reflectionPrompt,
-                                style: GoogleFonts.lora(
-                                  fontSize: 13.5,
-                                  fontStyle: FontStyle.italic,
-                                  height: 1.45,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 8),
                               Text(
                                 "Night Confession: “${dayDeclarations.evening.first.text}” (${dayDeclarations.evening.first.reference})",
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 11.5,
-                                  color: AppColors.textSecondary,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                               ),
                             ],
                           )
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 6,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                alignment: WrapAlignment.spaceBetween,
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      todayDevotional.keyVerse.reference
-                                          .toUpperCase(),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 10.5,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 1.1,
-                                        color: AppColors.gold,
-                                      ),
-                                    ),
+                                  Text(
+                                    todayDevotional.keyVerse.reference
+                                        .toUpperCase(),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: AppColors.gold),
                                   ),
-                                  const SizedBox(width: 8),
                                   // Bible Translation Pills
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
+                                  Wrap(
+                                    spacing: 4,
+                                    runSpacing: 4,
                                     children: BibleTranslation.values.map((t) {
                                       final active =
                                           state.preferredTranslation == t;
@@ -1060,9 +982,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                           notifier.setTranslation(t);
                                         },
                                         child: Container(
-                                          margin: const EdgeInsets.only(
-                                            left: 4,
-                                          ),
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 6,
                                             vertical: 2.5,
@@ -1077,13 +996,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                           ),
                                           child: Text(
                                             t.key,
-                                            style: GoogleFonts.instrumentSans(
-                                              fontSize: 9,
-                                              fontWeight: FontWeight.w800,
-                                              color: active
+                                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: active
                                                   ? const Color(0xFF0C0A1A)
-                                                  : AppColors.textSecondary,
-                                            ),
+                                                  : AppColors.textSecondary),
                                           ),
                                         ),
                                       );
@@ -1094,12 +1009,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               const SizedBox(height: 8),
                               Text(
                                 "“$localizedKeyVerse”",
-                                style: GoogleFonts.lora(
-                                  fontSize: 14.5,
-                                  fontStyle: FontStyle.italic,
-                                  height: 1.5,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textPrimary),
                               ),
                             ],
                           ),
@@ -1137,10 +1047,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             "Read Today's Devotional",
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                            ),
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
                           ),
                         ),
                       ),
@@ -1261,12 +1168,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             "SPEAK LIFE DECLARATIONS",
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.2,
-                              color: AppColors.gold,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.gold),
                           ),
                         ),
                       ],
@@ -1274,10 +1176,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     const SizedBox(height: 3),
                     Text(
                       "Picture Verses to Speak & Share",
-                      style: GoogleFonts.dmSerifDisplay(
-                        fontSize: 21,
-                        color: AppColors.textPrimary,
-                      ),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                     ),
                   ],
                 ),
@@ -1308,10 +1207,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 icon: const Icon(Icons.play_arrow_rounded, size: 16),
                 label: Text(
                   "Studio ($spokenCount/$totalDecsToday)",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800),
                 ),
               ),
             ],
@@ -1320,7 +1216,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
           // Material 3 Weighted Hero Carousel (`CarouselView.weighted`) for Swipeable Picture Declarations
           SizedBox(
-            height: 148,
+            height: 204,
             child: CarouselView.weighted(
               flexWeights: const [7, 2],
               itemSnapping: true,
@@ -1386,12 +1282,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     dec.reference.toUpperCase(),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 9.5,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.0,
-                                      color: AppColors.goldLight,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.0, color: AppColors.goldLight),
                                   ),
                                 ),
                                 Icon(
@@ -1405,15 +1296,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 ),
                               ],
                             ),
-                            Text(
-                              "“${dec.text}”",
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.lora(
-                                fontSize: 13,
-                                fontStyle: FontStyle.italic,
-                                height: 1.35,
-                                color: Colors.white,
+                            Flexible(
+                              child: Text(
+                                "“${dec.text}”",
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: Colors.white),
                               ),
                             ),
                             Text(
@@ -1422,13 +1310,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   : "Tap to Speak in Studio →",
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w700,
-                                color: isSpoken
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: isSpoken
                                     ? AppColors.emerald
-                                    : AppColors.gold,
-                              ),
+                                    : AppColors.gold),
                             ),
                           ],
                         ),
@@ -1551,13 +1435,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   },
                                   child: Text(
                                     "“${dec.text}”",
-                                    style: GoogleFonts.lora(
-                                      fontSize: 14,
-                                      height: 1.42,
-                                      color: isSpoken
+                                    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: isSpoken
                                           ? AppColors.goldLight
-                                          : Colors.white,
-                                    ),
+                                          : Colors.white),
                                   ),
                                 ),
                               ),
@@ -1567,14 +1447,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left: 34),
-                                child: Text(
-                                  dec.reference,
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w800,
-                                    color: AppColors.goldLight,
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 34, right: 8),
+                                  child: Text(
+                                    dec.reference,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
                                   ),
                                 ),
                               ),
@@ -1616,11 +1496,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                           const SizedBox(width: 4),
                                           Text(
                                             "Share Picture",
-                                            style: GoogleFonts.instrumentSans(
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w700,
-                                              color: AppColors.goldLight,
-                                            ),
+                                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                                           ),
                                         ],
                                       ),
@@ -1683,11 +1559,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   label: Text(
                     "Open All ${todayDevotional.declarations.length} Picture Declarations in Studio →",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.goldLight,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                   ),
                 ),
               ),
@@ -1732,23 +1604,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   children: [
                     Text(
                       "DAILY SPIRITUAL RHYTHM",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.2,
-                        color: AppColors.gold,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.gold),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       "$completedPillarsCount of 4 Daily Practices Complete",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                     ),
                   ],
                 ),
@@ -1783,13 +1646,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                         child: Text(
                           "Morning",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: !isEvening
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: !isEvening
                                 ? const Color(0xFF0C0A1A)
-                                : AppColors.textSecondary,
-                          ),
+                                : AppColors.textSecondary),
                         ),
                       ),
                     ),
@@ -1811,13 +1670,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                         child: Text(
                           "Evening",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: isEvening
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: isEvening
                                 ? const Color(0xFF0C0A1A)
-                                : AppColors.textSecondary,
-                          ),
+                                : AppColors.textSecondary),
                         ),
                       ),
                     ),
@@ -1964,11 +1819,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               child: Text(
                 numeral,
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: isDone ? AppColors.emerald : AppColors.goldLight,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: isDone ? AppColors.emerald : AppColors.goldLight),
               ),
             ),
             const SizedBox(width: 10),
@@ -1980,20 +1831,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 14.5,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                   ),
                   Text(
                     status,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w600,
-                      color: isDone ? AppColors.emerald : AppColors.textTertiary,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: isDone ? AppColors.emerald : AppColors.textTertiary),
                   ),
                 ],
               ),
@@ -2060,11 +1904,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                         child: Text(
                           "FREE",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 8.5,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.emerald,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.emerald),
                         ),
                       ),
                     ],
@@ -2074,20 +1914,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     "Prayer Wall & Jar",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 16,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     "$activePrayersCount Active · $answeredPrayersCount Answered",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 11,
-                      color: AppColors.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -2132,11 +1966,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                         child: Text(
                           "FREE",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 8.5,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.goldLight,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
                         ),
                       ),
                     ],
@@ -2146,20 +1976,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     "Gratitude Altar",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 16,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     "${state.gratitudeEntries.length} Praise Stones Raised",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 11,
-                      color: AppColors.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -2228,21 +2052,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           : "SPEAK LIFE PRO · DEEP STUDY SUITE",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.2,
-                        color: isPro ? AppColors.emerald : AppColors.gold,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: isPro ? AppColors.emerald : AppColors.gold),
                     ),
                     Text(
                       "Lexical Word Study, Lectio Divina & Series",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.dmSerifDisplay(
-                        fontSize: 19,
-                        color: AppColors.textPrimary,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                     ),
                   ],
                 ),
@@ -2271,11 +2087,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   child: Text(
                     isPro ? "PRO ACTIVE" : "UNLOCK PRO",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                      color: const Color(0xFF0C0A1A),
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: const Color(0xFF0C0A1A)),
                   ),
                 ),
               ),
@@ -2320,10 +2132,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     child: Text(
                       todayDevotional.wordStudy.originalWord,
-                      style: GoogleFonts.dmSerifDisplay(
-                        fontSize: 22,
-                        color: AppColors.goldLight,
-                      ),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.goldLight),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -2331,21 +2140,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             _buildProBadge(isPro),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: Text(
-                                "${todayDevotional.wordStudy.language.toUpperCase()} ROOT · ${todayDevotional.wordStudy.strongsNumber}",
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.gold,
-                                ),
-                              ),
+                            Text(
+                              "${todayDevotional.wordStudy.language.toUpperCase()} ROOT · ${todayDevotional.wordStudy.strongsNumber}",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.gold),
                             ),
                           ],
                         ),
@@ -2354,11 +2159,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           "${todayDevotional.wordStudy.transliteration} — “${todayDevotional.wordStudy.literalMeaning}”",
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -2431,30 +2232,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  _buildProBadge(isPro),
-                  const SizedBox(width: 6),
-                  Text(
-                    "MULTI-DAY FAITH PACKS",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.1,
-                      color: AppColors.gold,
+              Expanded(
+                child: Row(
+                  children: [
+                    _buildProBadge(isPro),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        "MULTI-DAY FAITH PACKS",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: AppColors.gold),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               GestureDetector(
                 onTap: () => widget.onSwitchTab?.call(3),
                 child: Text(
                   "All Packs →",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.goldLight,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                 ),
               ),
             ],
@@ -2505,11 +2304,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ),
                                 Text(
                                   "${pack.durationDays} DAYS",
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w800,
-                                    color: pack.accentColor,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: pack.accentColor),
                                 ),
                               ],
                             ),
@@ -2520,21 +2315,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           pack.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 15.5,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           pack.subtitle,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11,
-                            color: AppColors.textSecondary,
-                            height: 1.3,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -2559,11 +2347,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       child: Text(
         "PRO",
-        style: GoogleFonts.instrumentSans(
-          fontSize: 8,
-          fontWeight: FontWeight.w800,
-          color: isPro ? AppColors.emerald : AppColors.goldLight,
-        ),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: isPro ? AppColors.emerald : AppColors.goldLight),
       ),
     );
   }
@@ -2613,21 +2397,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.dmSerifDisplay(
-                fontSize: 16,
-                color: AppColors.textPrimary,
-              ),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
             ),
             const SizedBox(height: 2),
             Text(
               subtitle,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.instrumentSans(
-                fontSize: 10.5,
-                color: AppColors.textSecondary,
-                height: 1.3,
-              ),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
             ),
           ],
         ),
@@ -2641,20 +2418,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       children: [
         Text(
           "SCRIPTURE PRESCRIPTION · FREE",
-          style: GoogleFonts.instrumentSans(
-            fontSize: 10,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.3,
-            color: AppColors.gold,
-          ),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.gold),
         ),
         const SizedBox(height: 2),
         Text(
           "How is your soul feeling right now?",
-          style: GoogleFonts.dmSerifDisplay(
-            fontSize: 20,
-            color: AppColors.textPrimary,
-          ),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
         ),
         const SizedBox(height: 10),
         SingleChildScrollView(
@@ -2696,11 +2465,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         const SizedBox(width: 8),
                         Text(
                           mood.label,
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -2732,20 +2497,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 children: [
                   Text(
                     "DAILY DEVOTIONAL ARCHIVE",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.3,
-                      color: AppColors.gold,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.gold),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     "Explore Devotionals",
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 20,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                   ),
                 ],
               ),
@@ -2759,11 +2516,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               },
               child: Text(
                 "365 Calendar →",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.goldLight,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
               ),
             ),
           ],
@@ -2796,13 +2549,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     child: Text(
                       theme,
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: active
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: active
                             ? const Color(0xFF0C0A1A)
-                            : AppColors.textSecondary,
-                      ),
+                            : AppColors.textSecondary),
                     ),
                   ),
                 ),
@@ -2877,11 +2626,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ),
                             child: Text(
                               "Day ${dev.dayNumber}",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.goldLight,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                             ),
                           ),
                           Row(
@@ -2923,23 +2668,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             dev.theme.toUpperCase(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 8.5,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.8,
-                              color: AppColors.gold,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.8, color: AppColors.gold),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             dev.title,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.dmSerifDisplay(
-                              fontSize: 14.5,
-                              height: 1.15,
-                              color: Colors.white,
-                            ),
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white),
                           ),
                         ],
                       ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
 import '../data/devotionals_data.dart';
 import '../data/spiritual_awakening_data.dart';
@@ -78,12 +77,7 @@ class _FaithManifestationModalState
                           children: [
                             Text(
                               'DIVINE "I AM" CHAMBER',
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.2,
-                                color: AppColors.gold,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
                             ),
                             const SizedBox(width: 8),
                             Container(
@@ -99,7 +93,7 @@ class _FaithManifestationModalState
                               child: const Text(
                                 'Job 22:28',
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.goldLight,
                                 ),
@@ -110,10 +104,7 @@ class _FaithManifestationModalState
                         const SizedBox(height: 2),
                         Text(
                           'Faith Manifestation Decrees',
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 18,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -170,20 +161,16 @@ class _FaithManifestationModalState
                             const SizedBox(width: 5),
                             Text(
                               decree.realmTitle.split('&').first.trim(),
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: isSelected
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: isSelected
                                     ? Colors.black
-                                    : AppColors.textSecondary,
-                              ),
+                                    : AppColors.textSecondary),
                             ),
                             if (isDecreed) ...[
                               const SizedBox(width: 4),
                               Text(
                                 '✓',
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w800,
                                   color: isSelected
                                       ? Colors.black
@@ -230,22 +217,12 @@ class _FaithManifestationModalState
                         children: [
                           Text(
                             '✦ ${activeDecree.realmTitle.toUpperCase()}',
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.0,
-                              color: AppColors.gold,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.0, color: AppColors.gold),
                           ),
                           const SizedBox(height: 12),
                           Text(
                             '“${activeDecree.decreeText}”',
-                            style: GoogleFonts.lora(
-                              fontSize: 16,
-                              fontStyle: FontStyle.italic,
-                              height: 1.5,
-                              color: AppColors.textPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textPrimary),
                           ),
                           const SizedBox(height: 14),
                           Wrap(
@@ -266,7 +243,7 @@ class _FaithManifestationModalState
                                 child: Text(
                                   '#$tag',
                                   style: const TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.goldLight,
                                   ),
@@ -281,7 +258,7 @@ class _FaithManifestationModalState
                               Text(
                                 'Anchored in ${activeDecree.scriptureAnchor}',
                                 style: const TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.gold,
                                 ),
@@ -289,7 +266,7 @@ class _FaithManifestationModalState
                               const Text(
                                 'Law of Faith',
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   color: AppColors.textTertiary,
                                 ),
                               ),
@@ -314,11 +291,7 @@ class _FaithManifestationModalState
                         children: [
                           Text(
                             '👁️ FAITH VISUALIZATION',
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.royalPurple,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.royalPurple),
                           ),
                           const SizedBox(height: 6),
                           Text(
@@ -454,7 +427,7 @@ class _FaithManifestationModalState
                       child: Text(
                         '✨ Decrees Established: ${state.manifestedDecrees}  •  🔥 Faith Streak: ${state.streak} Days',
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: AppColors.textTertiary,
                         ),
                       ),

@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/theme_model.dart';
@@ -206,16 +205,11 @@ class _MainShellState extends ConsumerState<MainShell> {
                                     const SizedBox(height: 3),
                                     Text(
                                       item.label,
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 10,
-                                        fontWeight: active
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: active
                                             ? FontWeight.w700
-                                            : FontWeight.w500,
-                                        letterSpacing: 0.2,
-                                        color: active
+                                            : FontWeight.w500, letterSpacing: 0.2, color: active
                                             ? AppColors.textPrimary
-                                            : AppColors.textTertiary,
-                                      ),
+                                            : AppColors.textTertiary),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),

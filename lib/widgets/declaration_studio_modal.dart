@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/theme/app_colors.dart';
 import '../data/devotionals_data.dart';
@@ -252,12 +251,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                     "SPEAK LIFE · CONFESSIONAL STUDIO",
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.3,
-                                      color: AppColors.gold,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.gold),
                                   ),
                                 ),
                               ],
@@ -267,10 +261,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                               "Day ${widget.devotional.dayNumber} · ${widget.devotional.theme}",
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 12,
-                                color: AppColors.textSecondary,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                             ),
                           ],
                         ),
@@ -294,13 +285,9 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                         ),
                         child: Text(
                           "${spokenIds.length}/${declarations.length} Spoken",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: allSpoken
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: allSpoken
                                 ? AppColors.emerald
-                                : AppColors.goldLight,
-                          ),
+                                : AppColors.goldLight),
                         ),
                       ),
                       const SizedBox(width: 6),
@@ -412,16 +399,11 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                             : isCurrentSpoken
                                                 ? "DECLARED"
                                                 : "PACE VOICE",
-                                        style: GoogleFonts.instrumentSans(
-                                          fontSize: 8,
-                                          fontWeight: FontWeight.w800,
-                                          letterSpacing: 1.1,
-                                          color: _isVoicePacing
+                                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: _isVoicePacing
                                               ? AppColors.goldLight
                                               : isCurrentSpoken
                                                   ? AppColors.emerald
-                                                  : AppColors.goldLight,
-                                        ),
+                                                  : AppColors.goldLight),
                                       ),
                                     ],
                                   ),
@@ -515,12 +497,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                               child: Text(
                                                 "SPEAK LIFE · ${_currentIndex + 1} OF ${declarations.length}",
                                                 style:
-                                                    GoogleFonts.instrumentSans(
-                                                  fontSize: 9.5,
-                                                  fontWeight: FontWeight.w800,
-                                                  letterSpacing: 1.3,
-                                                  color: AppColors.goldLight,
-                                                ),
+                                                    Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.goldLight),
                                               ),
                                             ),
                                             const SizedBox(height: 20),
@@ -531,13 +508,8 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                                   children: [
                                                     TextSpan(
                                                       text: "“",
-                                                      style: GoogleFonts
-                                                          .dmSerifDisplay(
-                                                        fontSize: 23,
-                                                        height: 1.36,
-                                                        color:
-                                                            AppColors.goldLight,
-                                                      ),
+                                                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(color:
+                                                            AppColors.goldLight),
                                                     ),
                                                     ...currentDec.text
                                                         .split(' ')
@@ -554,11 +526,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                                               _spokenWordIndex;
                                                       return TextSpan(
                                                         text: '$word ',
-                                                        style: GoogleFonts
-                                                            .dmSerifDisplay(
-                                                          fontSize: 23,
-                                                          height: 1.36,
-                                                          color: isActiveWord
+                                                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: isActiveWord
                                                               ? AppColors
                                                                     .goldLight
                                                               : isPastWord
@@ -567,8 +535,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                                                   : Colors.white
                                                                         .withAlpha(
                                                                           165,
-                                                                        ),
-                                                          backgroundColor:
+                                                                        ), backgroundColor:
                                                               isActiveWord
                                                                   ? AppColors
                                                                         .gold
@@ -576,19 +543,13 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                                                           45,
                                                                         )
                                                                   : Colors
-                                                                        .transparent,
-                                                        ),
+                                                                        .transparent),
                                                       );
                                                     }),
                                                     TextSpan(
                                                       text: "”",
-                                                      style: GoogleFonts
-                                                          .dmSerifDisplay(
-                                                        fontSize: 23,
-                                                        height: 1.36,
-                                                        color:
-                                                            AppColors.goldLight,
-                                                      ),
+                                                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(color:
+                                                            AppColors.goldLight),
                                                     ),
                                                   ],
                                                 ),
@@ -597,11 +558,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                               Text(
                                                 "“${currentDec.text}”",
                                                 textAlign: TextAlign.center,
-                                                style: GoogleFonts.dmSerifDisplay(
-                                                  fontSize: 23,
-                                                  height: 1.36,
-                                                  color: Colors.white,
-                                                ),
+                                                style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Colors.white),
                                               ),
                                             const SizedBox(height: 18),
                                             Container(
@@ -624,12 +581,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                                 currentDec.reference
                                                     .toUpperCase(),
                                                 style:
-                                                    GoogleFonts.instrumentSans(
-                                                  fontSize: 11,
-                                                  fontWeight: FontWeight.w800,
-                                                  letterSpacing: 1.2,
-                                                  color: AppColors.goldLight,
-                                                ),
+                                                    Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.goldLight),
                                               ),
                                             ),
                                             const SizedBox(height: 20),
@@ -714,11 +666,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                           Expanded(
                             child: Text(
                               "All ${declarations.length} declarations spoken today! (Job 22:28)",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.textPrimary,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                             ),
                           ),
                         ],
@@ -777,10 +725,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
                                 : "I Declare This Truth",
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w800,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
                           ),
                         ),
                       ),
@@ -844,11 +789,7 @@ class _DeclarationStudioModalState extends ConsumerState<DeclarationStudioModal>
             const SizedBox(width: 5),
             Text(
               label,
-              style: GoogleFonts.instrumentSans(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w700,
-                color: activeColor ?? AppColors.textSecondary,
-              ),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: activeColor ?? AppColors.textSecondary),
             ),
           ],
         ),

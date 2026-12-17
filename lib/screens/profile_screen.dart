@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/constants/bible_translations.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/theme_model.dart';
@@ -29,20 +28,12 @@ class ProfileScreen extends ConsumerWidget {
               // Header
               Text(
                 "SANCTUARY SETTINGS",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.4,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.4, color: AppColors.gold),
               ),
               const SizedBox(height: 4),
               Text(
                 "Preferences & Milestones",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 28,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.displayLarge?.copyWith(color: AppColors.textPrimary),
               ),
               const SizedBox(height: 18),
 
@@ -89,20 +80,14 @@ class ProfileScreen extends ConsumerWidget {
                                 state.isPremium
                                     ? "Speak Life Patron Active"
                                     : "Speak Life Patron Pass",
-                                style: GoogleFonts.dmSerifDisplay(
-                                  fontSize: 18,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 state.isPremium
                                     ? "All themes, soundscapes & 365 days unlocked"
                                     : "Unlock full 365 days, audio and all themes",
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 11,
-                                  color: AppColors.textSecondary,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                               ),
                             ],
                           ),
@@ -124,10 +109,7 @@ class ProfileScreen extends ConsumerWidget {
                             },
                             child: Text(
                               "Upgrade",
-                              style: GoogleFonts.instrumentSans(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 12,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
                             ),
                           ),
                       ],
@@ -137,12 +119,10 @@ class ProfileScreen extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Instant Pro Testing Mode (Debug)",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.textSecondary,
+                          Expanded(
+                            child: Text(
+                              "Instant Pro Testing Mode (Debug)",
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                             ),
                           ),
                           Switch(
@@ -162,12 +142,7 @@ class ProfileScreen extends ConsumerWidget {
               // Spiritual Journey Stats
               Text(
                 "SPIRITUAL MILESTONES",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
               ),
               const SizedBox(height: 10),
               Container(
@@ -177,13 +152,15 @@ class ProfileScreen extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: AppColors.borderSubtle),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                child: Wrap(
+                  spacing: 16,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.spaceAround,
                   children: [
-                    _buildStat("🔥 ${state.streak}", "Current Streak"),
-                    _buildStat("🏆 ${state.longestStreak}", "Best Streak"),
-                    _buildStat("📖 ${state.completedDevotionals.length}", "Completed"),
-                    _buildStat("🗣️ ${state.manifestedDecrees}", "Decrees"),
+                    _buildStat(context, "🔥 ${state.streak}", "Current Streak"),
+                    _buildStat(context, "🏆 ${state.longestStreak}", "Best Streak"),
+                    _buildStat(context, "📖 ${state.completedDevotionals.length}", "Completed"),
+                    _buildStat(context, "🗣️ ${state.manifestedDecrees}", "Decrees"),
                   ],
                 ),
               ),
@@ -193,12 +170,7 @@ class ProfileScreen extends ConsumerWidget {
               // Offline Devotional Library Manager
               Text(
                 "OFFLINE DEVOTIONAL LIBRARY",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
               ),
               const SizedBox(height: 10),
               Container(
@@ -235,18 +207,11 @@ class ProfileScreen extends ConsumerWidget {
                             state.offlineDownloaded
                                 ? "365-Day Library Cached Offline"
                                 : "Download All 365 Devotionals",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                           ),
                           Text(
                             "Read devotionals, prayers & synthesized audio without internet",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 11,
-                              color: AppColors.textSecondary,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                           ),
                         ],
                       ),
@@ -257,11 +222,7 @@ class ProfileScreen extends ConsumerWidget {
                       },
                       child: Text(
                         state.offlineDownloaded ? "Ready" : "Download",
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: state.offlineDownloaded ? AppColors.emerald : AppColors.goldLight,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: state.offlineDownloaded ? AppColors.emerald : AppColors.goldLight),
                       ),
                     ),
                   ],
@@ -273,12 +234,7 @@ class ProfileScreen extends ConsumerWidget {
               // Theme Picker
               Text(
                 "SANCTUARY THEME",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
               ),
               const SizedBox(height: 10),
               SingleChildScrollView(
@@ -333,11 +289,7 @@ class ProfileScreen extends ConsumerWidget {
                             const SizedBox(height: 18),
                             Text(
                               theme.name,
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: isSelected ? theme.primaryAccent : Colors.white,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: isSelected ? theme.primaryAccent : Colors.white),
                             ),
                           ],
                         ),
@@ -352,12 +304,7 @@ class ProfileScreen extends ConsumerWidget {
               // Preferred Bible Translation
               Text(
                 "PREFERRED BIBLE TRANSLATION",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
               ),
               const SizedBox(height: 10),
               Container(
@@ -375,18 +322,11 @@ class ProfileScreen extends ConsumerWidget {
                         dense: true,
                         title: Text(
                           "${t.key} • ${t.fullName}",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 13,
-                            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                            color: isSelected ? AppColors.goldLight : AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500, color: isSelected ? AppColors.goldLight : AppColors.textPrimary),
                         ),
                         subtitle: Text(
                           t.description,
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11,
-                            color: AppColors.textTertiary,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                         ),
                         trailing: isSelected
                             ? const Icon(Icons.check, color: AppColors.gold, size: 18)
@@ -404,12 +344,7 @@ class ProfileScreen extends ConsumerWidget {
               if (state.bookmarkedDevotionals.isNotEmpty) ...[
                 Text(
                   "BOOKMARKED DEVOTIONALS",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: AppColors.gold,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
                 ),
                 const SizedBox(height: 10),
                 ...state.bookmarkedDevotionals.map((dayNum) {
@@ -428,17 +363,11 @@ class ProfileScreen extends ConsumerWidget {
                         leading: const Icon(Icons.bookmark, color: AppColors.gold, size: 20),
                         title: Text(
                           dev.title,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 15,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                         ),
                         subtitle: Text(
                           "Day $dayNum • ${dev.theme}",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11,
-                            color: AppColors.textSecondary,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                         ),
                         trailing: const Icon(Icons.arrow_forward_ios_rounded,
                             size: 12, color: AppColors.textTertiary),
@@ -462,18 +391,12 @@ class ProfileScreen extends ConsumerWidget {
                   children: [
                     Text(
                       "Speak Life Daily Devotional",
-                      style: GoogleFonts.dmSerifDisplay(
-                        fontSize: 15,
-                        color: AppColors.textSecondary,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       "Flutter Edition • Version 1.0.0",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 11,
-                        color: AppColors.textTertiary,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                     ),
                   ],
                 ),
@@ -485,24 +408,17 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStat(String val, String label) {
+  Widget _buildStat(BuildContext context, String val, String label) {
     return Column(
       children: [
         Text(
           val,
-          style: GoogleFonts.instrumentSans(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-          ),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
         ),
         const SizedBox(height: 2),
         Text(
           label,
-          style: GoogleFonts.instrumentSans(
-            fontSize: 11,
-            color: AppColors.textSecondary,
-          ),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
         ),
       ],
     );

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
 import '../models/prayer_request.dart';
 import '../providers/prayer_wall_provider.dart';
@@ -64,10 +63,7 @@ class _AddPrayerDialogState extends ConsumerState<AddPrayerDialog> {
                 children: [
                   Text(
                     "NEW PRAYER PETITION",
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 18,
-                      color: AppColors.goldLight,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.goldLight),
                   ),
                   IconButton(
                     icon: const Icon(
@@ -104,12 +100,7 @@ class _AddPrayerDialogState extends ConsumerState<AddPrayerDialog> {
               const SizedBox(height: 16),
               Text(
                 "CATEGORY",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.1,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.1, color: AppColors.gold),
               ),
               const SizedBox(height: 8),
               Wrap(

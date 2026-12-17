@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../core/theme/app_colors.dart';
 import '../providers/app_state_provider.dart';
@@ -72,19 +71,11 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
                       children: [
                         Text(
                           "THE GRATITUDE ALTAR",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.2,
-                            color: AppColors.goldLight,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.goldLight),
                         ),
                         Text(
                           "Offer up a sacrifice of praise (Hebrews 13:15)",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11,
-                            color: AppColors.textSecondary,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -108,19 +99,12 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
                             const SizedBox(height: 16),
                             Text(
                               "Gratitude Placed on the Altar",
-                              style: GoogleFonts.dmSerifDisplay(
-                                fontSize: 22,
-                                color: AppColors.textPrimary,
-                              ),
+                              style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                             ),
                             const SizedBox(height: 8),
                             Text(
                               "“Enter his gates with thanksgiving and his courts with praise.”",
-                              style: GoogleFonts.lora(
-                                fontSize: 13,
-                                fontStyle: FontStyle.italic,
-                                color: AppColors.textSecondary,
-                              ),
+                              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textSecondary),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 20),
@@ -139,10 +123,7 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
                         children: [
                           Text(
                             "What 3 blessings or mercies are you presenting to the Lord today?",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 13,
-                              color: AppColors.textSecondary,
-                            ),
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
                           ),
                           const SizedBox(height: 14),
                           _buildGratitudeField(_c1, "1. A blessing I saw today..."),
@@ -161,10 +142,7 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
                             onPressed: _submit,
                             child: Text(
                               "Place on Altar",
-                              style: GoogleFonts.instrumentSans(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 15,
-                              ),
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
                             ),
                           ),
                           const SizedBox(height: 24),
@@ -172,12 +150,7 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
                           if (state.gratitudeEntries.isNotEmpty) ...[
                             Text(
                               "RECENT ALTAR OFFERINGS",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.2,
-                                color: AppColors.gold,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
                             ),
                             const SizedBox(height: 10),
                             ...state.gratitudeEntries.take(3).map((entry) {
@@ -194,19 +167,12 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
                                   children: [
                                     Text(
                                       DateFormat.yMMMd().format(entry.date),
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 11,
-                                        color: AppColors.goldLight,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.goldLight, fontWeight: FontWeight.w600),
                                     ),
                                     const SizedBox(height: 4),
                                     ...entry.items.map((it) => Text(
                                           "• $it",
-                                          style: GoogleFonts.instrumentSans(
-                                            fontSize: 12,
-                                            color: AppColors.textPrimary,
-                                          ),
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textPrimary),
                                         )),
                                   ],
                                 ),
@@ -226,10 +192,10 @@ class _GratitudeAltarDialogState extends ConsumerState<GratitudeAltarDialog> {
   Widget _buildGratitudeField(TextEditingController controller, String hint) {
     return TextField(
       controller: controller,
-      style: GoogleFonts.instrumentSans(fontSize: 14, color: AppColors.textPrimary),
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.textPrimary),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.instrumentSans(fontSize: 13, color: AppColors.textTertiary),
+        hintStyle: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textTertiary),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       ),
     );

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
 import '../data/soundscapes_data.dart';
 import '../data/spiritual_awakening_data.dart';
@@ -141,31 +140,19 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                   const SizedBox(width: 6),
                   Text(
                     "STILLNESS & PEACE",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.4,
-                      color: AppColors.gold,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.4, color: AppColors.gold),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
               Text(
                 "Peace Sanctuary",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 28,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.displayLarge?.copyWith(color: AppColors.textPrimary),
               ),
               const SizedBox(height: 2),
               Text(
                 "“Be still, and know that I am God.” — Psalm 46:10",
-                style: GoogleFonts.lora(
-                  fontSize: 13,
-                  fontStyle: FontStyle.italic,
-                  color: AppColors.textSecondary,
-                ),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 18),
 
@@ -190,20 +177,23 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                 ),
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      alignment: WrapAlignment.spaceBetween,
                       children: [
                         Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(Icons.air_rounded, size: 15, color: phaseColor),
                             const SizedBox(width: 6),
-                            Text(
-                              "GUIDED BREATHING PACER (4-4-6)",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.2,
-                                color: phaseColor,
+                            Flexible(
+                              child: Text(
+                                "GUIDED BREATHING PACER (4-4-6)",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: phaseColor),
                               ),
                             ),
                           ],
@@ -224,11 +214,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                             ),
                             child: Text(
                               "Full Sanctuary →",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.goldLight,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                             ),
                           ),
                         ),
@@ -250,19 +236,11 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                                 children: [
                                   Text(
                                     "$_breathCount",
-                                    style: GoogleFonts.dmSerifDisplay(
-                                      fontSize: 32,
-                                      color: Colors.white,
-                                    ),
+                                    style: Theme.of(context).textTheme.displayLarge?.copyWith(color: Colors.white),
                                   ),
                                   Text(
                                     _breathPhase.toUpperCase(),
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.4,
-                                      color: Colors.white,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.4, color: Colors.white),
                                   ),
                                 ],
                               )
@@ -277,12 +255,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                                   const SizedBox(height: 4),
                                   Text(
                                     "START",
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.4,
-                                      color: phaseColor,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.4, color: phaseColor),
                                   ),
                                 ],
                               ),
@@ -292,29 +265,26 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                     const SizedBox(height: 14),
                     Text(
                       _getPhaseLabel(),
-                      style: GoogleFonts.dmSerifDisplay(
-                        fontSize: 20,
-                        color: _breathingActive ? phaseColor : AppColors.textPrimary,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _breathingActive ? phaseColor : AppColors.textPrimary),
                     ),
                     const SizedBox(height: 12),
 
                     // Phase Color Legend Strip (Inhale = Gold, Hold = Emerald, Exhale = Teal)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      alignment: WrapAlignment.center,
                       children: [
                         _buildPhaseBadge(
                           "Inhale (4s)",
                           AppColors.breatheInhale,
                           _breathPhase == 'inhale',
                         ),
-                        const SizedBox(width: 8),
                         _buildPhaseBadge(
                           "Hold (4s)",
                           AppColors.breatheHold,
                           _breathPhase == 'hold',
                         ),
-                        const SizedBox(width: 8),
                         _buildPhaseBadge(
                           "Exhale (6s)",
                           AppColors.breatheExhale,
@@ -339,10 +309,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                       onPressed: _toggleInlineBreathing,
                       child: Text(
                         _breathingActive ? "Stop Breathing Exercise" : "Start Breathing Exercise",
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ],
@@ -352,15 +319,15 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
               const SizedBox(height: 26),
 
               // 3. Peaceful Soundscapes Section
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                alignment: WrapAlignment.spaceBetween,
                 children: [
                   Text(
                     "Peaceful Soundscapes",
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 20,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                   ),
                   if (audio.isPlaying && audio.currentSoundscape != null)
                     Container(
@@ -372,11 +339,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                       ),
                       child: Text(
                         "Playing • ${audio.currentSoundscape!.name}",
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.emerald,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.emerald),
                       ),
                     ),
                 ],
@@ -384,10 +347,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
               const SizedBox(height: 4),
               Text(
                 "Tap any soundscape to stream synthesized peaceful worship frequencies",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 12,
-                  color: AppColors.textSecondary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 12),
 
@@ -398,7 +358,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                 itemCount: soundscapesList.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  childAspectRatio: 1.2,
+                  childAspectRatio: 0.92,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
                 ),
@@ -450,19 +410,12 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                             children: [
                               Text(
                                 item.name,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: isPlaying ? item.glowColor : AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, color: isPlaying ? item.glowColor : AppColors.textPrimary),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 item.subtitle,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 11,
-                                  color: AppColors.textTertiary,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -494,19 +447,11 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                         children: [
                           Text(
                             "Audio Level • ${audio.currentSoundscape!.name}",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                           ),
                           Text(
                             "${(audio.volume * 100).round()}%",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.goldLight,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
                           ),
                         ],
                       ),
@@ -535,11 +480,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                             audio.sleepTimerMinutes != null
                                 ? "Sleep Timer (${audio.sleepTimerMinutes}m left)"
                                 : "Sleep Timer",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.textSecondary,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                           ),
                           Row(
                             children: [
@@ -559,13 +500,9 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                                       ),
                                       child: Text(
                                         "${mins}m",
-                                        style: GoogleFonts.instrumentSans(
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w700,
-                                          color: audio.sleepTimerMinutes == mins
+                                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: audio.sleepTimerMinutes == mins
                                               ? const Color(0xFF0C0A1A)
-                                              : AppColors.textSecondary,
-                                        ),
+                                              : AppColors.textSecondary),
                                       ),
                                     ),
                                   ),
@@ -584,11 +521,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                                       ),
                                       child: Text(
                                         "Off",
-                                        style: GoogleFonts.instrumentSans(
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.rose,
-                                        ),
+                                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.rose),
                                       ),
                                     ),
                                   ),
@@ -607,18 +540,12 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
               // 4. Contemplative Christian Meditations (4 Guided Sessions)
               Text(
                 "Contemplative Meditations",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 20,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
               ),
               const SizedBox(height: 4),
               Text(
                 "5-step Scripture-anchored stillness & Ruach breath sessions",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 12,
-                  color: AppColors.textSecondary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 12),
               ...contemplativeMeditations.map((med) {
@@ -656,45 +583,32 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 2,
+                                crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Text(
                                     med.subtitle.toUpperCase(),
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 1.0,
-                                      color: AppColors.gold,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.0, color: AppColors.gold),
                                   ),
-                                  const SizedBox(width: 8),
                                   Text(
                                     "• ${med.duration}",
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 10,
-                                      color: AppColors.textTertiary,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 3),
                               Text(
                                 med.title,
-                                style: GoogleFonts.dmSerifDisplay(
-                                  fontSize: 16,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 "“${med.scriptureVerse}” — ${med.scriptureReference}",
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.lora(
-                                  fontSize: 11.5,
-                                  fontStyle: FontStyle.italic,
-                                  color: AppColors.textSecondary,
-                                ),
+                                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textSecondary),
                               ),
                             ],
                           ),
@@ -715,11 +629,10 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                   const Icon(Icons.nights_stay_rounded,
                       size: 16, color: Color(0xFFA5B4FC)),
                   const SizedBox(width: 6),
-                  Text(
-                    "Night Scripture Meditations",
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 20,
-                      color: AppColors.textPrimary,
+                  Expanded(
+                    child: Text(
+                      "Night Scripture Meditations",
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                     ),
                   ),
                 ],
@@ -727,10 +640,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
               const SizedBox(height: 4),
               Text(
                 "Soothing bedtime scripture reflections with gentle background music",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 12,
-                  color: AppColors.textSecondary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 12),
               ...bedtimeScriptureStories.map((story) {
@@ -798,18 +708,12 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                                 children: [
                                   Text(
                                     story.title,
-                                    style: GoogleFonts.dmSerifDisplay(
-                                      fontSize: 16,
-                                      color: AppColors.textPrimary,
-                                    ),
+                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
                                     "${story.subtitle} • ${story.time}",
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 11,
-                                      color: const Color(0xFFA5B4FC),
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: const Color(0xFFA5B4FC)),
                                   ),
                                 ],
                               ),
@@ -841,11 +745,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                           ),
                           child: Text(
                             story.script,
-                            style: GoogleFonts.lora(
-                              fontSize: 13.5,
-                              height: 1.55,
-                              color: AppColors.textPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(color: AppColors.textPrimary),
                           ),
                         ),
                       ],
@@ -882,17 +782,11 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                             const SizedBox(height: 8),
                             Text(
                               "Faith Decrees",
-                              style: GoogleFonts.dmSerifDisplay(
-                                fontSize: 16,
-                                color: AppColors.textPrimary,
-                              ),
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                             ),
                             Text(
                               "${state.manifestedDecrees} Decrees Established",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 11,
-                                color: AppColors.textSecondary,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                             ),
                           ],
                         ),
@@ -923,17 +817,11 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
                             const SizedBox(height: 8),
                             Text(
                               "Gratitude Altar",
-                              style: GoogleFonts.dmSerifDisplay(
-                                fontSize: 16,
-                                color: AppColors.textPrimary,
-                              ),
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                             ),
                             Text(
                               "${state.gratitudeEntries.length} Stones Raised",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 11,
-                                color: AppColors.textSecondary,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                             ),
                           ],
                         ),
@@ -975,11 +863,7 @@ class _SanctuaryScreenState extends ConsumerState<SanctuaryScreen> {
           const SizedBox(width: 5),
           Text(
             text,
-            style: GoogleFonts.instrumentSans(
-              fontSize: 10.5,
-              fontWeight: isActive ? FontWeight.w800 : FontWeight.w600,
-              color: isActive ? color : AppColors.textSecondary,
-            ),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: isActive ? FontWeight.w800 : FontWeight.w600, color: isActive ? color : AppColors.textSecondary),
           ),
         ],
       ),

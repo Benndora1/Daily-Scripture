@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/theme/app_colors.dart';
 import '../data/declarations_data.dart';
@@ -137,20 +136,12 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                 children: [
                   Text(
                     'SPEAK LIFE · PERSONAL TREASURY',
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.4,
-                      color: AppColors.gold,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.4, color: AppColors.gold),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'Saved Library & Journals',
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 25,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                   ),
                   const SizedBox(height: 12),
                   SingleChildScrollView(
@@ -287,14 +278,8 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                                       maxLines: 1,
                                                       overflow:
                                                           TextOverflow.ellipsis,
-                                                      style: GoogleFonts
-                                                          .instrumentSans(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.w800,
-                                                        letterSpacing: 1.0,
-                                                        color: AppColors.gold,
-                                                      ),
+                                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight:
+                                                            FontWeight.w800, letterSpacing: 1.0, color: AppColors.gold),
                                                     ),
                                                   ),
                                                   GestureDetector(
@@ -307,7 +292,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                                     child: const Text(
                                                       'Remove',
                                                       style: TextStyle(
-                                                        fontSize: 11,
+                                                        fontSize: 12,
                                                         color:
                                                             AppColors.crimson,
                                                         fontWeight:
@@ -321,20 +306,13 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                               Text(
                                                 dev.title,
                                                 style:
-                                                    GoogleFonts.dmSerifDisplay(
-                                                  fontSize: 19,
-                                                  color: AppColors.textPrimary,
-                                                ),
+                                                    Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                                               ),
                                               const SizedBox(height: 6),
                                               Text(
                                                 '“${dev.keyVerse.text}”',
-                                                style: GoogleFonts.lora(
-                                                  fontSize: 12.5,
-                                                  fontStyle: FontStyle.italic,
-                                                  color:
-                                                      AppColors.textSecondary,
-                                                ),
+                                                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color:
+                                                      AppColors.textSecondary),
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -439,7 +417,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                                         overflow: TextOverflow
                                                             .ellipsis,
                                                         style: const TextStyle(
-                                                          fontSize: 11,
+                                                          fontSize: 12,
                                                           color: AppColors
                                                               .goldLight,
                                                         ),
@@ -456,7 +434,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                                       child: const Text(
                                                         'Go to day →',
                                                         style: TextStyle(
-                                                          fontSize: 11,
+                                                          fontSize: 12,
                                                           fontWeight:
                                                               FontWeight.w700,
                                                           color: AppColors.gold,
@@ -468,12 +446,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                                 const SizedBox(height: 10),
                                                 Text(
                                                   '“$text”',
-                                                  style: GoogleFonts
-                                                      .dmSerifDisplay(
-                                                    fontSize: 17,
-                                                    height: 1.38,
-                                                    color: Colors.white,
-                                                  ),
+                                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white),
                                                 ),
                                                 const SizedBox(height: 6),
                                                 Text(
@@ -586,13 +559,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
-                                                  style: GoogleFonts
-                                                      .instrumentSans(
-                                                    fontSize: 10,
-                                                    fontWeight: FontWeight.w800,
-                                                    letterSpacing: 1.0,
-                                                    color: AppColors.gold,
-                                                  ),
+                                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.0, color: AppColors.gold),
                                                 ),
                                               ),
                                               GestureDetector(
@@ -605,7 +572,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                                 child: const Text(
                                                   'Delete',
                                                   style: TextStyle(
-                                                    fontSize: 11,
+                                                    fontSize: 12,
                                                     color: AppColors.crimson,
                                                     fontWeight: FontWeight.w600,
                                                   ),
@@ -616,10 +583,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                           const SizedBox(height: 6),
                                           Text(
                                             dev.title,
-                                            style: GoogleFonts.dmSerifDisplay(
-                                              fontSize: 18,
-                                              color: AppColors.textPrimary,
-                                            ),
+                                            style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                                           ),
                                           const SizedBox(height: 8),
                                           Container(
@@ -635,12 +599,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                                             ),
                                             child: Text(
                                               '“$note”',
-                                              style: GoogleFonts.lora(
-                                                fontSize: 13.5,
-                                                fontStyle: FontStyle.italic,
-                                                height: 1.5,
-                                                color: AppColors.goldLight,
-                                              ),
+                                              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.goldLight),
                                             ),
                                           ),
                                         ],
@@ -675,11 +634,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
         ),
         child: Text(
           label,
-          style: GoogleFonts.instrumentSans(
-            fontSize: 11.5,
-            fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-            color: active ? const Color(0xFF0C0A1A) : AppColors.textSecondary,
-          ),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: active ? FontWeight.w800 : FontWeight.w600, color: active ? const Color(0xFF0C0A1A) : AppColors.textSecondary),
         ),
       ),
     );
@@ -708,20 +663,13 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
             const SizedBox(height: 14),
             Text(
               title,
-              style: GoogleFonts.dmSerifDisplay(
-                fontSize: 19,
-                color: AppColors.textPrimary,
-              ),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
             ),
             const SizedBox(height: 6),
             Text(
               subtitle,
               textAlign: TextAlign.center,
-              style: GoogleFonts.lora(
-                fontSize: 13,
-                fontStyle: FontStyle.italic,
-                color: AppColors.textTertiary,
-              ),
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textTertiary),
             ),
           ],
         ),
@@ -760,7 +708,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
             Text(
               label,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: active ? AppColors.goldLight : AppColors.textSecondary,
               ),

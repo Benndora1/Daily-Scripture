@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../core/theme/app_colors.dart';
 import '../models/prayer_request.dart';
@@ -49,22 +48,14 @@ class PrayerWallScreen extends ConsumerWidget {
                       children: [
                         Text(
                           "SPEAK LIFE · PHILIPPIANS 4:6",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.3,
-                            color: AppColors.gold,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.gold),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           "My Prayers & Testimony Jar",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: embedded ? 19 : 22,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -87,7 +78,7 @@ class PrayerWallScreen extends ConsumerWidget {
                     label: const Text(
                       "New Petition",
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -101,18 +92,21 @@ class PrayerWallScreen extends ConsumerWidget {
               Row(
                 children: [
                   _buildSummaryBox(
+                    context,
                     "${wallState.activePrayers.length}",
                     "Active Petitions",
                     false,
                   ),
                   const SizedBox(width: 8),
                   _buildSummaryBox(
+                    context,
                     "${wallState.answeredTestimonies.length} 🎉",
                     "Answered in Jar",
                     true,
                   ),
                   const SizedBox(width: 8),
                   _buildSummaryBox(
+                    context,
                     "$totalPrayersLifted",
                     "Prayers Lifted",
                     false,
@@ -172,14 +166,18 @@ class PrayerWallScreen extends ConsumerWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               const Text("🍯 ", style: TextStyle(fontSize: 12)),
-                              Text(
-                                "Testimony Jar (${wallState.answeredTestimonies.length})",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: wallState.showTestimoniesOnly
-                                      ? Colors.black
-                                      : AppColors.textSecondary,
+                              Flexible(
+                                child: Text(
+                                  "Testimony Jar (${wallState.answeredTestimonies.length})",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: wallState.showTestimoniesOnly
+                                        ? Colors.black
+                                        : AppColors.textSecondary,
+                                  ),
                                 ),
                               ),
                             ],
@@ -204,7 +202,7 @@ class PrayerWallScreen extends ConsumerWidget {
                       selectedColor: AppColors.gold.withAlpha(60),
                       backgroundColor: AppColors.bgCard,
                       labelStyle: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 12,
                         color: wallState.selectedCategory == null
                             ? AppColors.goldLight
                             : AppColors.textSecondary,
@@ -227,7 +225,7 @@ class PrayerWallScreen extends ConsumerWidget {
                           selectedColor: AppColors.gold.withAlpha(60),
                           backgroundColor: AppColors.bgCard,
                           labelStyle: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             color: isSelected
                                 ? AppColors.goldLight
                                 : AppColors.textSecondary,
@@ -265,10 +263,7 @@ class PrayerWallScreen extends ConsumerWidget {
                                 wallState.showTestimoniesOnly
                                     ? "No answered prayers in this filter yet"
                                     : "No active petitions in this filter",
-                                style: GoogleFonts.dmSerifDisplay(
-                                  fontSize: 18,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 6),
                               Text(
@@ -276,11 +271,7 @@ class PrayerWallScreen extends ConsumerWidget {
                                     ? "When God answers your prayers, mark them answered to preserve a golden stone of testimony in your jar."
                                     : "“Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.”",
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.lora(
-                                  fontSize: 12.5,
-                                  fontStyle: FontStyle.italic,
-                                  color: AppColors.textTertiary,
-                                ),
+                                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textTertiary),
                               ),
                               if (!wallState.showTestimoniesOnly) ...[
                                 const SizedBox(height: 14),
@@ -323,7 +314,12 @@ class PrayerWallScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSummaryBox(String value, String label, bool highlight) {
+  Widget _buildSummaryBox(
+    BuildContext context,
+    String value,
+    String label,
+    bool highlight,
+  ) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
@@ -340,16 +336,13 @@ class PrayerWallScreen extends ConsumerWidget {
           children: [
             Text(
               value,
-              style: GoogleFonts.dmSerifDisplay(
-                fontSize: 16,
-                color: highlight ? AppColors.gold : AppColors.textPrimary,
-              ),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: highlight ? AppColors.gold : AppColors.textPrimary),
             ),
             const SizedBox(height: 2),
             Text(
               label,
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 color: highlight ? AppColors.goldLight : AppColors.textTertiary,
               ),
               maxLines: 1,
@@ -400,10 +393,16 @@ class PrayerWallScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.spaceBetween,
             children: [
-              Row(
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -417,16 +416,10 @@ class PrayerWallScreen extends ConsumerWidget {
                     ),
                     child: Text(
                       prayer.category.label.toUpperCase(),
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 9,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.0,
-                        color: categoryColor,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.0, color: categoryColor),
                     ),
                   ),
-                  if (prayer.isAnswered) ...[
-                    const SizedBox(width: 6),
+                  if (prayer.isAnswered)
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
@@ -441,19 +434,18 @@ class PrayerWallScreen extends ConsumerWidget {
                       child: const Text(
                         "Answered 🎉",
                         style: TextStyle(
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: AppColors.emerald,
                         ),
                       ),
                     ),
-                  ],
                 ],
               ),
               Text(
                 DateFormat.yMMMd().format(prayer.createdAt),
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   color: AppColors.textTertiary,
                 ),
               ),
@@ -462,21 +454,13 @@ class PrayerWallScreen extends ConsumerWidget {
           const SizedBox(height: 10),
           Text(
             prayer.title,
-            style: GoogleFonts.dmSerifDisplay(
-              fontSize: 17,
-              color: AppColors.textPrimary,
-            ),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
           ),
           if (prayer.notes != null && prayer.notes!.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
               "“${prayer.notes!}”",
-              style: GoogleFonts.lora(
-                fontSize: 13,
-                fontStyle: FontStyle.italic,
-                color: AppColors.textSecondary,
-                height: 1.4,
-              ),
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textSecondary),
             ),
           ],
           if (prayer.isAnswered && prayer.testimonyNote != null) ...[
@@ -494,7 +478,7 @@ class PrayerWallScreen extends ConsumerWidget {
                   const Text(
                     "TESTIMONY OF GOD'S FAITHFULNESS",
                     style: TextStyle(
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1.0,
                       color: AppColors.goldAccent,
@@ -503,11 +487,7 @@ class PrayerWallScreen extends ConsumerWidget {
                   const SizedBox(height: 4),
                   Text(
                     "“${prayer.testimonyNote!}”",
-                    style: GoogleFonts.lora(
-                      fontSize: 13.5,
-                      fontStyle: FontStyle.italic,
-                      color: AppColors.goldLight,
-                    ),
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.goldLight),
                   ),
                 ],
               ),
@@ -516,18 +496,24 @@ class PrayerWallScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           const Divider(color: Colors.white10, height: 1),
           const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.spaceBetween,
             children: [
               Text(
                 "Prayed ${prayer.prayedCount}x",
                 style: const TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppColors.gold,
                 ),
               ),
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   if (!prayer.isAnswered) ...[
                     GestureDetector(
@@ -555,7 +541,7 @@ class PrayerWallScreen extends ConsumerWidget {
                         child: const Text(
                           "🙏 Prayed Today",
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.goldLight,
                           ),
@@ -581,7 +567,7 @@ class PrayerWallScreen extends ConsumerWidget {
                         child: const Text(
                           "✓ Answered",
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.emerald,
                           ),
@@ -621,10 +607,7 @@ class PrayerWallScreen extends ConsumerWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           "Praise God for His Answer!",
-          style: GoogleFonts.dmSerifDisplay(
-            fontSize: 20,
-            color: AppColors.emerald,
-          ),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.emerald),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
 import '../data/premium_packs_data.dart';
 import '../models/premium_pack.dart';
@@ -25,20 +24,12 @@ class PacksScreen extends ConsumerWidget {
               // Header
               Text(
                 "SPIRITUAL GROWTH PACKS",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.4,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.4, color: AppColors.gold),
               ),
               const SizedBox(height: 4),
               Text(
                 "Multi-Day Themed Journeys",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 28,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.displayLarge?.copyWith(color: AppColors.textPrimary),
               ),
               const SizedBox(height: 16),
 
@@ -51,20 +42,19 @@ class PacksScreen extends ConsumerWidget {
                     size: 14,
                     color: AppColors.goldLight,
                   ),
-                  Text(
-                    "FEATURED JOURNEY SPOTLIGHT",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                      color: AppColors.goldLight,
+                  Flexible(
+                    child: Text(
+                      "FEATURED JOURNEY SPOTLIGHT",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.goldLight),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               SizedBox(
-                height: 205,
+                height: 228,
                 child: CarouselView.weighted(
                   flexWeights: const [7, 2],
                   itemSnapping: true,
@@ -115,35 +105,38 @@ class PacksScreen extends ConsumerWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 9,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: pack.accentColor.withAlpha(35),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  spacing: 5,
-                                  children: [
-                                    Icon(
-                                      pack.icon,
-                                      size: 13,
-                                      color: pack.accentColor,
-                                    ),
-                                    Text(
-                                      "${pack.durationDays}D SERIES",
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 9.5,
-                                        fontWeight: FontWeight.w800,
+                              Flexible(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 9,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: pack.accentColor.withAlpha(35),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    spacing: 5,
+                                    children: [
+                                      Icon(
+                                        pack.icon,
+                                        size: 13,
                                         color: pack.accentColor,
                                       ),
-                                    ),
-                                  ],
+                                      Flexible(
+                                        child: Text(
+                                          "${pack.durationDays}D SERIES",
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: pack.accentColor),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
+                              const SizedBox(width: 6),
                               Icon(
                                 isUnlocked
                                     ? Icons.arrow_outward_rounded
@@ -162,21 +155,14 @@ class PacksScreen extends ConsumerWidget {
                                 pack.title,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.dmSerifDisplay(
-                                  fontSize: 20,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 pack.subtitle,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 12,
-                                  color: AppColors.textSecondary,
-                                  height: 1.35,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                               ),
                             ],
                           ),
@@ -195,11 +181,7 @@ class PacksScreen extends ConsumerWidget {
                                       : "Tap to unlock Patron Series",
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: pack.accentColor,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: pack.accentColor),
                                 ),
                               ),
                             ],
@@ -214,12 +196,7 @@ class PacksScreen extends ConsumerWidget {
 
               Text(
                 "ALL CURATED SERIES",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.3,
-                  color: AppColors.textTertiary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.textTertiary),
               ),
               const SizedBox(height: 12),
 
@@ -259,11 +236,7 @@ class PacksScreen extends ConsumerWidget {
                                 const SizedBox(width: 6),
                                 Text(
                                   "${pack.durationDays} DAYS",
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
-                                    color: pack.accentColor,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: pack.accentColor),
                                 ),
                               ],
                             ),
@@ -282,11 +255,7 @@ class PacksScreen extends ConsumerWidget {
                                   const SizedBox(width: 4),
                                   Text(
                                     "PATRON",
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.goldLight,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
                                   ),
                                 ],
                               ),
@@ -296,38 +265,28 @@ class PacksScreen extends ConsumerWidget {
                       const SizedBox(height: 12),
                       Text(
                         pack.title,
-                        style: GoogleFonts.dmSerifDisplay(
-                          fontSize: 22,
-                          color: AppColors.textPrimary,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         pack.subtitle,
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 13,
-                          color: AppColors.textSecondary,
-                        ),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
                       ),
                       const SizedBox(height: 10),
                       Text(
                         pack.description,
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 12,
-                          color: AppColors.textTertiary,
-                          height: 1.4,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                       ),
                       const SizedBox(height: 16),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        alignment: WrapAlignment.spaceBetween,
                         children: [
                           Text(
                             "${pack.days.length} Sessions Available",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 11,
-                              color: AppColors.textTertiary,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                           ),
                           ElevatedButton(
                             style: ElevatedButton.styleFrom(
@@ -348,10 +307,7 @@ class PacksScreen extends ConsumerWidget {
                             },
                             child: Text(
                               isUnlocked ? "Explore Pack" : "Unlock Pack",
-                              style: GoogleFonts.instrumentSans(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13,
-                              ),
+                              style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
                             ),
                           ),
                         ],
@@ -393,10 +349,7 @@ class PacksScreen extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           pack.title,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 22,
-                            color: pack.accentColor,
-                          ),
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: pack.accentColor),
                         ),
                       ),
                       IconButton(
@@ -407,20 +360,12 @@ class PacksScreen extends ConsumerWidget {
                   ),
                   Text(
                     pack.subtitle,
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
                   ),
                   const SizedBox(height: 18),
                   Text(
                     "DAILY CURRICULUM",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                      color: AppColors.gold,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
                   ),
                   const SizedBox(height: 12),
                   ...pack.days.map((day) {
@@ -445,22 +390,14 @@ class PacksScreen extends ConsumerWidget {
                                 ),
                                 child: Text(
                                   "Day ${day.day}",
-                                  style: GoogleFonts.instrumentSans(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: pack.accentColor,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: pack.accentColor),
                                 ),
                               ),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   day.title,
-                                  style: GoogleFonts.instrumentSans(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 14,
-                                    color: AppColors.textPrimary,
-                                  ),
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                                 ),
                               ),
                             ],
@@ -468,29 +405,17 @@ class PacksScreen extends ConsumerWidget {
                           const SizedBox(height: 8),
                           Text(
                             "“${day.scripture}”",
-                            style: GoogleFonts.lora(
-                              fontSize: 14,
-                              fontStyle: FontStyle.italic,
-                              color: AppColors.textPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textPrimary),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             "— ${day.scriptureRef}",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: pack.accentColor,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: pack.accentColor),
                           ),
                           const SizedBox(height: 8),
                           Text(
                             day.content,
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                              height: 1.4,
-                            ),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                           ),
                         ],
                       ),

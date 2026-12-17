@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
 import '../providers/app_state_provider.dart';
 
@@ -42,18 +41,12 @@ class PaywallDialog extends ConsumerWidget {
               const SizedBox(height: 14),
               Text(
                 "Speak Life Patron",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 24,
-                  color: AppColors.goldLight,
-                ),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.goldLight),
               ),
               const SizedBox(height: 6),
               Text(
                 "Deepen your communion with unlimited sanctuary access",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 13,
-                  color: AppColors.textSecondary,
-                ),
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),
@@ -63,21 +56,25 @@ class PaywallDialog extends ConsumerWidget {
                 child: ListView(
                   children: [
                     _buildPerk(
+                      context,
                       Icons.headphones_rounded,
                       "Spoken Audio & Ambient Soundscapes",
                       "Full access to studio narrations and relaxing audio generators",
                     ),
                     _buildPerk(
+                      context,
                       Icons.menu_book_rounded,
                       "Complete 365-Day Devotion Library",
                       "Unlock all upcoming days, search past reflections, and study deep scriptures",
                     ),
                     _buildPerk(
+                      context,
                       Icons.palette_rounded,
                       "Sacred Visual Themes",
                       "Unlock Celestial Midnight, Olive Grove, Royal Amethyst, and Desert Solitude",
                     ),
                     _buildPerk(
+                      context,
                       Icons.cloud_download_rounded,
                       "Full Offline Sanctuary",
                       "Carry your devotionals and prayers into remote areas without internet",
@@ -105,27 +102,17 @@ class PaywallDialog extends ConsumerWidget {
                       children: [
                         Text(
                           "Annual Patron Pass",
-                          style: GoogleFonts.instrumentSans(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                         ),
                         Text(
                           "7-Day Free Trial • Then \$39.99/year",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 12,
-                            color: AppColors.goldLight,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.goldLight),
                         ),
                       ],
                     ),
                     Text(
                       "\$3.33/mo",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.gold,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w800, color: AppColors.gold),
                     ),
                   ],
                 ),
@@ -155,20 +142,14 @@ class PaywallDialog extends ConsumerWidget {
                   },
                   child: Text(
                     "Start 7-Day Free Trial",
-                    style: GoogleFonts.instrumentSans(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
                   ),
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 "Cancel anytime in settings. No commitments.",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11,
-                  color: AppColors.textTertiary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
               ),
             ],
           ),
@@ -177,7 +158,12 @@ class PaywallDialog extends ConsumerWidget {
     );
   }
 
-  Widget _buildPerk(IconData icon, String title, String subtitle) {
+  Widget _buildPerk(
+    BuildContext context,
+    IconData icon,
+    String title,
+    String subtitle,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -191,18 +177,11 @@ class PaywallDialog extends ConsumerWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
-                  ),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                 ),
                 Text(
                   subtitle,
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 11,
-                    color: AppColors.textSecondary,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                 ),
               ],
             ),

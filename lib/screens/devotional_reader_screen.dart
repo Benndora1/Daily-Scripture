@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/constants/bible_translations.dart';
 import '../core/theme/app_colors.dart';
@@ -207,13 +206,9 @@ class _DevotionalReaderScreenState
                           _fontScale == 1.0
                               ? "Aa"
                               : "Aa ${(_fontScale * 100).round()}%",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: _fontScale != 1.0
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: _fontScale != 1.0
                                 ? AppColors.goldLight
-                                : Colors.white,
-                          ),
+                                : Colors.white),
                         ),
                       ),
                     ),
@@ -249,11 +244,7 @@ class _DevotionalReaderScreenState
                             const SizedBox(width: 4),
                             Text(
                               "Share Picture",
-                              style: GoogleFonts.instrumentSans(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.goldLight,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                             ),
                           ],
                         ),
@@ -351,12 +342,7 @@ class _DevotionalReaderScreenState
                                     ),
                                     child: Text(
                                       "SPEAK LIFE · DAY ${dev.dayNumber}",
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 9.5,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 1.2,
-                                        color: AppColors.goldLight,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.goldLight),
                                     ),
                                   ),
                                   Container(
@@ -371,11 +357,7 @@ class _DevotionalReaderScreenState
                                     ),
                                     child: Text(
                                       "${dev.theme} · ${dev.readTime}",
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.textSecondary,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                                     ),
                                   ),
                                 ],
@@ -385,22 +367,14 @@ class _DevotionalReaderScreenState
                                 dev.title,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.dmSerifDisplay(
-                                  fontSize: 27,
-                                  height: 1.15,
-                                  color: AppColors.textPrimary,
-                                ),
+                                style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 6),
                               Text(
                                 dev.subtitle,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 13,
-                                  color: AppColors.textSecondary,
-                                  height: 1.35,
-                                ),
+                                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
                               ),
                             ],
                           ),
@@ -446,10 +420,7 @@ class _DevotionalReaderScreenState
                                     .map((e) => e[0])
                                     .take(2)
                                     .join(),
-                                style: GoogleFonts.dmSerifDisplay(
-                                  fontSize: 13,
-                                  color: AppColors.goldLight,
-                                ),
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.goldLight),
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -461,20 +432,13 @@ class _DevotionalReaderScreenState
                                     dev.author.name,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.textPrimary,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                                   ),
                                   Text(
                                     dev.author.role,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 10.5,
-                                      color: AppColors.textTertiary,
-                                    ),
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                                   ),
                                 ],
                               ),
@@ -556,13 +520,9 @@ class _DevotionalReaderScreenState
                                     const SizedBox(width: 4),
                                     Text(
                                       isThisAudioPlaying ? "Pause" : "Listen",
-                                      style: GoogleFonts.instrumentSans(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        color: isThisAudioPlaying
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: isThisAudioPlaying
                                             ? const Color(0xFF0C0A1A)
-                                            : AppColors.goldLight,
-                                      ),
+                                            : AppColors.goldLight),
                                     ),
                                   ],
                                 ),
@@ -628,21 +588,19 @@ class _DevotionalReaderScreenState
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 6,
+                                      crossAxisAlignment: WrapCrossAlignment.center,
+                                      alignment: WrapAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           "KEY SCRIPTURE",
-                                          style: GoogleFonts.instrumentSans(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w800,
-                                            letterSpacing: 1.3,
-                                            color: AppColors.gold,
-                                          ),
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.gold),
                                         ),
-                                        Row(
-                                          mainAxisSize: MainAxisSize.min,
+                                        Wrap(
+                                          spacing: 4,
+                                          runSpacing: 4,
                                           children: BibleTranslation.values.map(
                                             (t) {
                                               final isSelected =
@@ -655,10 +613,6 @@ class _DevotionalReaderScreenState
                                                   notifier.setTranslation(t);
                                                 },
                                                 child: Container(
-                                                  margin:
-                                                      const EdgeInsets.only(
-                                                    left: 4,
-                                                  ),
                                                   padding:
                                                       const EdgeInsets.symmetric(
                                                     horizontal: 6,
@@ -676,18 +630,19 @@ class _DevotionalReaderScreenState
                                                   ),
                                                   child: Text(
                                                     t.key,
-                                                    style: GoogleFonts
-                                                        .instrumentSans(
-                                                      fontSize: 9,
-                                                      fontWeight:
-                                                          FontWeight.w800,
-                                                      color: isSelected
-                                                          ? const Color(
-                                                              0xFF0C0A1A,
-                                                            )
-                                                          : AppColors
-                                                                .textSecondary,
-                                                    ),
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .labelSmall
+                                                        ?.copyWith(
+                                                          fontWeight:
+                                                              FontWeight.w800,
+                                                          color: isSelected
+                                                              ? const Color(
+                                                                  0xFF0C0A1A,
+                                                                )
+                                                              : AppColors
+                                                                    .textSecondary,
+                                                        ),
                                                   ),
                                                 ),
                                               );
@@ -699,27 +654,18 @@ class _DevotionalReaderScreenState
                                     const SizedBox(height: 12),
                                     Text(
                                       "“$localizedVerseText”",
-                                      style: GoogleFonts.lora(
-                                        fontSize: 16 * _fontScale,
-                                        fontStyle: FontStyle.italic,
-                                        height: 1.55,
-                                        color: Colors.white,
-                                      ),
+                                      style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, fontStyle: FontStyle.italic, color: Colors.white),
                                     ),
                                     const SizedBox(height: 12),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      crossAxisAlignment: WrapCrossAlignment.center,
+                                      alignment: WrapAlignment.spaceBetween,
                                       children: [
-                                        Expanded(
-                                          child: Text(
-                                            "— ${dev.keyVerse.reference} (${state.preferredTranslation.key})",
-                                            style: GoogleFonts.instrumentSans(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w700,
-                                              color: AppColors.goldLight,
-                                            ),
-                                          ),
+                                        Text(
+                                          "— ${dev.keyVerse.reference} (${state.preferredTranslation.key})",
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                                         ),
                                         GestureDetector(
                                           onTap: () {
@@ -757,13 +703,12 @@ class _DevotionalReaderScreenState
                                                   color: AppColors.goldLight,
                                                 ),
                                                 const SizedBox(width: 5),
-                                                Text(
-                                                  "Share Picture Verse",
-                                                  style: GoogleFonts
-                                                      .instrumentSans(
-                                                    fontSize: 10.5,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: AppColors.goldLight,
+                                                Flexible(
+                                                  child: Text(
+                                                    "Share Picture Verse",
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                                                   ),
                                                 ),
                                               ],
@@ -812,13 +757,9 @@ class _DevotionalReaderScreenState
                                   alignment: Alignment.center,
                                   child: Text(
                                     "Daily Devotional (Free)",
-                                    style: GoogleFonts.instrumentSans(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: _studyMode == 'devotional'
+                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: _studyMode == 'devotional'
                                           ? const Color(0xFF0C0A1A)
-                                          : AppColors.textSecondary,
-                                    ),
+                                          : AppColors.textSecondary),
                                   ),
                                 ),
                               ),
@@ -865,13 +806,9 @@ class _DevotionalReaderScreenState
                                           "Lectio Divina (Pro)",
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: GoogleFonts.instrumentSans(
-                                            fontSize: 11.5,
-                                            fontWeight: FontWeight.w800,
-                                            color: _studyMode == 'lectio'
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: _studyMode == 'lectio'
                                                 ? const Color(0xFF0C0A1A)
-                                                : AppColors.goldLight,
-                                          ),
+                                                : AppColors.goldLight),
                                         ),
                                       ),
                                     ],
@@ -994,12 +931,7 @@ class _DevotionalReaderScreenState
                   ),
                   Text(
                     "LIVE VOICE CADENCE · ${audio.narrationSection.toUpperCase()}",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 9.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.1,
-                      color: AppColors.goldLight,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: AppColors.goldLight),
                   ),
                 ],
               ),
@@ -1020,11 +952,7 @@ class _DevotionalReaderScreenState
                   ),
                   child: Text(
                     "Speed ${audio.narrationSpeed}x",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.goldLight,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
                   ),
                 ),
               ),
@@ -1040,20 +968,13 @@ class _DevotionalReaderScreenState
                 final isPast = i < activeWordIdx;
                 return TextSpan(
                   text: '${words[i]} ',
-                  style: GoogleFonts.lora(
-                    fontSize: 13.5,
-                    fontStyle: FontStyle.italic,
-                    height: 1.45,
-                    fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
-                    color: isCurrent
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400, color: isCurrent
                         ? AppColors.goldLight
                         : isPast
                             ? Colors.white
-                            : AppColors.textSecondary.withAlpha(160),
-                    backgroundColor: isCurrent
+                            : AppColors.textSecondary.withAlpha(160), backgroundColor: isCurrent
                         ? AppColors.gold.withAlpha(45)
-                        : Colors.transparent,
-                  ),
+                        : Colors.transparent),
                 );
               }),
             ),
@@ -1063,11 +984,7 @@ class _DevotionalReaderScreenState
             children: [
               Text(
                 "$elapsedMin:$elapsedSec",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.goldLight,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
               ),
               Expanded(
                 child: SliderTheme(
@@ -1088,10 +1005,7 @@ class _DevotionalReaderScreenState
               ),
               Text(
                 "$totalMin:$totalSec",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 10.5,
-                  color: AppColors.textTertiary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
               ),
             ],
           ),
@@ -1117,29 +1031,17 @@ class _DevotionalReaderScreenState
             children: [
               Text(
                 "SPEAK LIFE PRO · MONASTIC SCRIPTURE MEDITATION",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.3,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.gold),
               ),
               const SizedBox(height: 4),
               Text(
                 "Four Movements of Lectio Divina",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 22,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
               ),
               const SizedBox(height: 4),
               Text(
                 "Move unhurriedly through reading, heart reflection, honest prayer, and silent rest in God's presence.",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 12.5,
-                  color: AppColors.textSecondary,
-                  height: 1.4,
-                ),
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -1200,22 +1102,14 @@ class _DevotionalReaderScreenState
                     ),
                     child: Text(
                       "MOVEMENT IV",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.1,
-                        color: AppColors.royalPurple,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: AppColors.royalPurple),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       "Contemplatio · Silent Rest",
-                      style: GoogleFonts.dmSerifDisplay(
-                        fontSize: 18,
-                        color: AppColors.textPrimary,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                     ),
                   ),
                 ],
@@ -1223,11 +1117,7 @@ class _DevotionalReaderScreenState
               const SizedBox(height: 10),
               Text(
                 dev.lectioDivina.contemplatioPrompt,
-                style: GoogleFonts.lora(
-                  fontSize: 14.5 * _fontScale,
-                  height: 1.55,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textPrimary),
               ),
               const SizedBox(height: 18),
               // 60-Second Silent Contemplation Timer Box
@@ -1256,10 +1146,7 @@ class _DevotionalReaderScreenState
                           ),
                           Text(
                             "${_contemplatioSeconds}s",
-                            style: GoogleFonts.dmSerifDisplay(
-                              fontSize: 14,
-                              color: Colors.white,
-                            ),
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white),
                           ),
                         ],
                       ),
@@ -1277,21 +1164,13 @@ class _DevotionalReaderScreenState
                                     : "60-Second Stillness Timer",
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                           ),
                           Text(
                             "“Be still, and know that I am God.”",
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.lora(
-                              fontSize: 11,
-                              fontStyle: FontStyle.italic,
-                              color: AppColors.textSecondary,
-                            ),
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.textSecondary),
                           ),
                         ],
                       ),
@@ -1324,10 +1203,7 @@ class _DevotionalReaderScreenState
                       onPressed: _toggleContemplatioTimer,
                       child: Text(
                         _contemplatioRunning ? "Pause" : "Begin",
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800),
                       ),
                     ),
                   ],
@@ -1368,22 +1244,14 @@ class _DevotionalReaderScreenState
                 ),
                 child: Text(
                   "MOVEMENT $roman",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.1,
-                    color: accent,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: accent),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   latinTitle,
-                  style: GoogleFonts.dmSerifDisplay(
-                    fontSize: 18,
-                    color: AppColors.textPrimary,
-                  ),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                 ),
               ),
             ],
@@ -1391,19 +1259,12 @@ class _DevotionalReaderScreenState
           const SizedBox(height: 4),
           Text(
             subtitle,
-            style: GoogleFonts.instrumentSans(
-              fontSize: 11.5,
-              color: AppColors.textTertiary,
-            ),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
           ),
           const SizedBox(height: 10),
           Text(
             prompt,
-            style: GoogleFonts.lora(
-              fontSize: 14.5 * _fontScale,
-              height: 1.55,
-              color: AppColors.textPrimary,
-            ),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textPrimary),
           ),
         ],
       ),
@@ -1427,11 +1288,7 @@ class _DevotionalReaderScreenState
         // 4. Devotional Exposition with Editorial Drop-Cap (FREE)
         Text(
           dev.reflection.intro,
-          style: GoogleFonts.dmSerifDisplay(
-            fontSize: 21 * _fontScale,
-            height: 1.38,
-            color: AppColors.goldLight,
-          ),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 17 * _fontScale, color: AppColors.goldLight),
         ),
         const SizedBox(height: 16),
 
@@ -1449,21 +1306,13 @@ class _DevotionalReaderScreenState
               ),
               child: Text(
                 dropCapLetter,
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 34,
-                  height: 1.05,
-                  color: AppColors.goldLight,
-                ),
+                style: Theme.of(context).textTheme.displayLarge?.copyWith(color: AppColors.goldLight),
               ),
             ),
             Expanded(
               child: Text(
                 restOfFirstParagraph,
-                style: GoogleFonts.lora(
-                  fontSize: 15.5 * _fontScale,
-                  height: 1.72,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textPrimary),
               ),
             ),
           ],
@@ -1476,11 +1325,7 @@ class _DevotionalReaderScreenState
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               para,
-              style: GoogleFonts.lora(
-                fontSize: 15.5 * _fontScale,
-                height: 1.72,
-                color: AppColors.textPrimary,
-              ),
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textPrimary),
             ),
           );
         }),
@@ -1497,12 +1342,7 @@ class _DevotionalReaderScreenState
           ),
           child: Text(
             dev.reflection.closingThought,
-            style: GoogleFonts.lora(
-              fontSize: 14.5 * _fontScale,
-              fontStyle: FontStyle.italic,
-              height: 1.55,
-              color: AppColors.goldLight,
-            ),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, fontStyle: FontStyle.italic, color: AppColors.goldLight),
           ),
         ),
 
@@ -1523,48 +1363,40 @@ class _DevotionalReaderScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                alignment: WrapAlignment.spaceBetween,
                 children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.gold,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            "PRO",
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 8.5,
-                              fontWeight: FontWeight.w800,
-                              color: const Color(0xFF0C0A1A),
-                            ),
-                          ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
                         ),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            "ORIGINAL ${dev.wordStudy.language.toUpperCase()} WORD STUDY",
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.instrumentSans(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.2,
-                              color: AppColors.gold,
-                            ),
-                          ),
+                        decoration: BoxDecoration(
+                          color: AppColors.gold,
+                          borderRadius: BorderRadius.circular(6),
                         ),
-                      ],
-                    ),
+                        child: Text(
+                          "PRO",
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: const Color(0xFF0C0A1A)),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          "ORIGINAL ${dev.wordStudy.language.toUpperCase()} WORD STUDY",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.gold),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 9,
@@ -1577,11 +1409,7 @@ class _DevotionalReaderScreenState
                     ),
                     child: Text(
                       dev.wordStudy.strongsNumber,
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.goldLight,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                     ),
                   ),
                 ],
@@ -1593,10 +1421,7 @@ class _DevotionalReaderScreenState
                 children: [
                   Text(
                     dev.wordStudy.originalWord,
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 32,
-                      color: AppColors.goldLight,
-                    ),
+                    style: Theme.of(context).textTheme.displayLarge?.copyWith(color: AppColors.goldLight),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -1605,17 +1430,11 @@ class _DevotionalReaderScreenState
                       children: [
                         Text(
                           dev.wordStudy.transliteration,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 20,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
                         ),
                         Text(
                           "Pronounced: ${dev.wordStudy.pronunciation}",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11.5,
-                            color: AppColors.textTertiary,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textTertiary),
                         ),
                       ],
                     ),
@@ -1636,22 +1455,14 @@ class _DevotionalReaderScreenState
                 ),
                 child: Text(
                   "Literal Root: “${dev.wordStudy.literalMeaning}”",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.goldLight,
-                  ),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                 ),
               ),
               const SizedBox(height: 10),
               if (state.isPremium)
                 Text(
                   dev.wordStudy.devotionalInsight,
-                  style: GoogleFonts.lora(
-                    fontSize: 13.5 * _fontScale,
-                    height: 1.55,
-                    color: AppColors.textSecondary,
-                  ),
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textSecondary),
                 )
               else
                 Column(
@@ -1659,11 +1470,7 @@ class _DevotionalReaderScreenState
                   children: [
                     Text(
                       "${dev.wordStudy.devotionalInsight.substring(0, (dev.wordStudy.devotionalInsight.length * 0.48).round())}...",
-                      style: GoogleFonts.lora(
-                        fontSize: 13.5 * _fontScale,
-                        height: 1.55,
-                        color: AppColors.textSecondary,
-                      ),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 10),
                     SizedBox(
@@ -1685,10 +1492,7 @@ class _DevotionalReaderScreenState
                         icon: const Icon(Icons.lock_open_rounded, size: 15),
                         label: Text(
                           "Unlock Full Lexical Insight & Lectio Divina (Pro)",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),
@@ -1721,23 +1525,14 @@ class _DevotionalReaderScreenState
                   const SizedBox(width: 6),
                   Text(
                     "HEART EXAMINATION",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                      color: AppColors.gold,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.gold),
                   ),
                 ],
               ),
               const SizedBox(height: 6),
               Text(
                 dev.reflectionQuestion,
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 17 * _fontScale,
-                  height: 1.35,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textPrimary),
               ),
               const Divider(color: Colors.white12, height: 24),
               Row(
@@ -1748,13 +1543,10 @@ class _DevotionalReaderScreenState
                     color: AppColors.emerald,
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    "TODAY'S FAITH ACTION",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                      color: AppColors.emerald,
+                  Expanded(
+                    child: Text(
+                      "TODAY'S FAITH ACTION",
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.2, color: AppColors.emerald),
                     ),
                   ),
                 ],
@@ -1762,11 +1554,7 @@ class _DevotionalReaderScreenState
               const SizedBox(height: 6),
               Text(
                 dev.actionStep,
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 13.5 * _fontScale,
-                  height: 1.45,
-                  color: AppColors.textSecondary,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 17 * _fontScale, color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -1792,30 +1580,17 @@ class _DevotionalReaderScreenState
             children: [
               Text(
                 "GUIDED COVENANT PRAYER",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.3,
-                  color: AppColors.gold,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.3, color: AppColors.gold),
               ),
               const SizedBox(height: 4),
               Text(
                 dev.prayer.title,
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 20,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
               ),
               const SizedBox(height: 10),
               Text(
                 "“${dev.prayer.text}”",
-                style: GoogleFonts.lora(
-                  fontSize: 14.5 * _fontScale,
-                  fontStyle: FontStyle.italic,
-                  height: 1.6,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, fontStyle: FontStyle.italic, color: AppColors.textPrimary),
               ),
             ],
           ),
@@ -1832,17 +1607,11 @@ class _DevotionalReaderScreenState
                 children: [
                   Text(
                     "Speak Life Declarations",
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 22,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                   ),
                   Text(
                     "$spokenCount of ${dev.declarations.length} spoken aloud today",
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 12,
-                      color: AppColors.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -1870,10 +1639,7 @@ class _DevotionalReaderScreenState
               icon: const Icon(Icons.graphic_eq_rounded, size: 16),
               label: Text(
                 "Studio Mode",
-                style: GoogleFonts.instrumentSans(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800),
               ),
             ),
           ],
@@ -1978,13 +1744,9 @@ class _DevotionalReaderScreenState
                                 },
                                 child: Text(
                                   "“${dec.text}”",
-                                  style: GoogleFonts.lora(
-                                    fontSize: 14.5 * _fontScale,
-                                    height: 1.45,
-                                    color: isSpoken
+                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 17 * _fontScale, color: isSpoken
                                         ? AppColors.goldLight
-                                        : Colors.white,
-                                  ),
+                                        : Colors.white),
                                 ),
                               ),
                             ),
@@ -1994,14 +1756,14 @@ class _DevotionalReaderScreenState
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.only(left: 36),
-                              child: Text(
-                                dec.reference,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.goldLight,
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 36, right: 8),
+                                child: Text(
+                                  dec.reference,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                                 ),
                               ),
                             ),
@@ -2042,11 +1804,7 @@ class _DevotionalReaderScreenState
                                         const SizedBox(width: 4),
                                         Text(
                                           "Share Picture",
-                                          style: GoogleFonts.instrumentSans(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.goldLight,
-                                          ),
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
                                         ),
                                       ],
                                     ),
@@ -2096,10 +1854,7 @@ class _DevotionalReaderScreenState
             Expanded(
               child: Text(
                 "Personal Reflection Journal",
-                style: GoogleFonts.dmSerifDisplay(
-                  fontSize: 20,
-                  color: AppColors.textPrimary,
-                ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.textPrimary),
               ),
             ),
             if (_noteSavedToast)
@@ -2114,11 +1869,7 @@ class _DevotionalReaderScreenState
                 ),
                 child: Text(
                   "Saved to Library ✓",
-                  style: GoogleFonts.instrumentSans(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.emerald,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.emerald),
                 ),
               ),
           ],
@@ -2127,10 +1878,7 @@ class _DevotionalReaderScreenState
         TextField(
           controller: _noteController,
           maxLines: 4,
-          style: GoogleFonts.instrumentSans(
-            fontSize: 14,
-            color: AppColors.textPrimary,
-          ),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.textPrimary),
           decoration: const InputDecoration(
             hintText:
                 "Write your personal prayers, revelations, or reflections from today's reading...",
@@ -2157,11 +1905,7 @@ class _DevotionalReaderScreenState
             ),
             label: Text(
               "Save Journal Entry",
-              style: GoogleFonts.instrumentSans(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: AppColors.goldLight,
-              ),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.goldLight),
             ),
           ),
         ),
@@ -2192,10 +1936,7 @@ class _DevotionalReaderScreenState
               isCompleted
                   ? "Devotional Completed · Amen"
                   : "Complete Day ${dev.dayNumber} Devotional",
-              style: GoogleFonts.instrumentSans(
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
             ),
             onPressed: () {
               HapticFeedback.mediumImpact();

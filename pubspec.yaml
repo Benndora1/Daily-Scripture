@@ -65,8 +65,26 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  assets:
+    - google_fonts/
+
   shaders:
     - shaders/sacred_orb.frag
+
+  fonts:
+    - family: DMSerifDisplay
+      fonts:
+        - asset: google_fonts/DMSerifDisplay-Regular.ttf
+        - asset: google_fonts/DMSerifDisplay-Italic.ttf
+          style: italic
+    - family: Lora
+      fonts:
+        - asset: google_fonts/Lora-Regular.ttf
+        - asset: google_fonts/Lora-Italic.ttf
+          style: italic
+    - family: InstrumentSans
+      fonts:
+        - asset: google_fonts/InstrumentSans-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

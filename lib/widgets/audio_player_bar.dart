@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/theme/app_colors.dart';
 import '../providers/audio_provider.dart';
@@ -84,11 +83,7 @@ class AudioPlayerBar extends ConsumerWidget {
                       children: [
                         Text(
                           titleText,
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -107,11 +102,7 @@ class AudioPlayerBar extends ConsumerWidget {
                             Expanded(
                               child: Text(
                                 subtitleText,
-                                style: GoogleFonts.instrumentSans(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.goldLight,
-                                ),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: AppColors.goldLight),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -139,11 +130,7 @@ class AudioPlayerBar extends ConsumerWidget {
                         ),
                         child: Text(
                           "${audio.narrationSpeed}x",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.goldLight,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: AppColors.goldLight),
                         ),
                       ),
                     ),

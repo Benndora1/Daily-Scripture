@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/theme/app_colors.dart';
 import '../data/devotionals_data.dart';
@@ -53,17 +52,11 @@ class SoulCareDialog extends ConsumerWidget {
                       children: [
                         Text(
                           mood.label,
-                          style: GoogleFonts.dmSerifDisplay(
-                            fontSize: 21,
-                            color: AppColors.textPrimary,
-                          ),
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.textPrimary),
                         ),
                         Text(
                           mood.subtitle,
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 12,
-                            color: AppColors.textSecondary,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -85,12 +78,7 @@ class SoulCareDialog extends ConsumerWidget {
                     // Picture-Backed Promises Section
                     Text(
                       "PICTURE VERSES FOR YOUR SOUL",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.1,
-                        color: mood.accentColor,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: mood.accentColor),
                     ),
                     const SizedBox(height: 10),
                     ...mood.verses.asMap().entries.map((entry) {
@@ -134,12 +122,7 @@ class SoulCareDialog extends ConsumerWidget {
                                   children: [
                                     Text(
                                       "“${verse.text}”",
-                                      style: GoogleFonts.lora(
-                                        fontSize: 14.5,
-                                        fontStyle: FontStyle.italic,
-                                        height: 1.45,
-                                        color: Colors.white,
-                                      ),
+                                      style: Theme.of(context).textTheme.titleSmall?.copyWith(fontStyle: FontStyle.italic, color: Colors.white),
                                     ),
                                     const SizedBox(height: 8),
                                     Row(
@@ -148,11 +131,7 @@ class SoulCareDialog extends ConsumerWidget {
                                       children: [
                                         Text(
                                           verse.reference,
-                                          style: GoogleFonts.instrumentSans(
-                                            fontSize: 11.5,
-                                            fontWeight: FontWeight.w700,
-                                            color: mood.accentColor,
-                                          ),
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: mood.accentColor),
                                         ),
                                         GestureDetector(
                                           onTap: () {
@@ -193,12 +172,7 @@ class SoulCareDialog extends ConsumerWidget {
                                                 const SizedBox(width: 4),
                                                 Text(
                                                   "Share Picture",
-                                                  style: GoogleFonts
-                                                      .instrumentSans(
-                                                    fontSize: 10,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: mood.accentColor,
-                                                  ),
+                                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: mood.accentColor),
                                                 ),
                                               ],
                                             ),
@@ -218,12 +192,7 @@ class SoulCareDialog extends ConsumerWidget {
                     // Pastoral Prayer
                     Text(
                       "PASTORAL PRAYER",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.1,
-                        color: AppColors.gold,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: AppColors.gold),
                     ),
                     const SizedBox(height: 8),
                     Container(
@@ -235,23 +204,14 @@ class SoulCareDialog extends ConsumerWidget {
                       ),
                       child: Text(
                         mood.prayer,
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 13.5,
-                          height: 1.5,
-                          color: AppColors.textPrimary,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.textPrimary),
                       ),
                     ),
                     const SizedBox(height: 14),
                     // Spoken Decree
                     Text(
                       "SPOKEN FAITH DECREE",
-                      style: GoogleFonts.instrumentSans(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.1,
-                        color: AppColors.emerald,
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.1, color: AppColors.emerald),
                     ),
                     const SizedBox(height: 8),
                     Container(
@@ -265,12 +225,7 @@ class SoulCareDialog extends ConsumerWidget {
                       ),
                       child: Text(
                         mood.decree,
-                        style: GoogleFonts.instrumentSans(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w600,
-                          height: 1.5,
-                          color: AppColors.emerald,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: AppColors.emerald),
                       ),
                     ),
                   ],
@@ -291,9 +246,7 @@ class SoulCareDialog extends ConsumerWidget {
                   icon: const Icon(Icons.image_rounded, size: 18),
                   label: Text(
                     "Share Picture Verse Card",
-                    style: GoogleFonts.instrumentSans(
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   onPressed: () {
                     showDialog(
