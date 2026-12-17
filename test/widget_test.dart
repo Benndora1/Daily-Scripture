@@ -111,6 +111,42 @@ void main() {
     expect(container.read(appStateProvider).longestStreak, 3);
   });
 
+  test('Un-completing today rolls back streak only when no other devotional remains today', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
+    addTearDown(container.dispose);
+
+    final notifier = container.read(appStateProvider.notifier);
+    final day1 = DateTime(2026, 7, 1);
+    final day2 = DateTime(2026, 7, 2);
+
+    // Complete day 1 -> streak 1
+    notifier.toggleDevotionalCompletion(1, now: day1);
+    expect(container.read(appStateProvider).streak, 1);
+    expect(container.read(appStateProvider).lastCompletedDate, '2026-07-01');
+
+    // Complete two devotionals on day 2 -> streak 2
+    notifier.toggleDevotionalCompletion(2, now: day2);
+    notifier.toggleDevotionalCompletion(3, now: day2);
+    expect(container.read(appStateProvider).streak, 2);
+    expect(container.read(appStateProvider).longestStreak, 2);
+    expect(container.read(appStateProvider).lastCompletedDate, '2026-07-02');
+
+    // Un-ticking one still leaves day 2 completed -> streak stays 2
+    notifier.toggleDevotionalCompletion(3, now: day2);
+    expect(container.read(appStateProvider).streak, 2);
+    expect(container.read(appStateProvider).lastCompletedDate, '2026-07-02');
+
+    // Un-ticking the last devotional from day 2 -> rolls back to day 1 snapshot
+    notifier.toggleDevotionalCompletion(2, now: day2);
+    expect(container.read(appStateProvider).streak, 1);
+    expect(container.read(appStateProvider).longestStreak, 1);
+    expect(container.read(appStateProvider).lastCompletedDate, '2026-07-01');
+  });
+
   test('Synchronous startup hydration preserves saved preferences', () async {
     final saved = jsonEncode({
       'streak': 3,

@@ -52,6 +52,10 @@ class AppState {
   final int streak;
   final int longestStreak;
   final String? lastCompletedDate; // ISO 'yyyy-MM-dd'
+  final int? previousStreak;
+  final int? previousLongestStreak;
+  final String? previousLastCompletedDate;
+  final List<int> completedOnLastDate;
   final List<int> completedDevotionals;
   final List<int> bookmarkedDevotionals;
   final Map<int, List<int>> favoriteDeclarations; // dayOfYear -> declaration IDs
@@ -72,6 +76,10 @@ class AppState {
     this.streak = 0,
     this.longestStreak = 0,
     this.lastCompletedDate,
+    this.previousStreak,
+    this.previousLongestStreak,
+    this.previousLastCompletedDate,
+    this.completedOnLastDate = const [],
     this.completedDevotionals = const [],
     this.bookmarkedDevotionals = const [],
     this.favoriteDeclarations = const {},
@@ -106,6 +114,11 @@ class AppState {
     int? longestStreak,
     String? lastCompletedDate,
     bool clearLastCompletedDate = false,
+    int? previousStreak,
+    int? previousLongestStreak,
+    String? previousLastCompletedDate,
+    bool clearPreviousStreakSnapshot = false,
+    List<int>? completedOnLastDate,
     List<int>? completedDevotionals,
     List<int>? bookmarkedDevotionals,
     Map<int, List<int>>? favoriteDeclarations,
@@ -128,6 +141,16 @@ class AppState {
       lastCompletedDate: clearLastCompletedDate
           ? null
           : (lastCompletedDate ?? this.lastCompletedDate),
+      previousStreak: clearPreviousStreakSnapshot
+          ? null
+          : (previousStreak ?? this.previousStreak),
+      previousLongestStreak: clearPreviousStreakSnapshot
+          ? null
+          : (previousLongestStreak ?? this.previousLongestStreak),
+      previousLastCompletedDate: clearPreviousStreakSnapshot
+          ? null
+          : (previousLastCompletedDate ?? this.previousLastCompletedDate),
+      completedOnLastDate: completedOnLastDate ?? this.completedOnLastDate,
       completedDevotionals: completedDevotionals ?? this.completedDevotionals,
       bookmarkedDevotionals:
           bookmarkedDevotionals ?? this.bookmarkedDevotionals,
@@ -233,6 +256,14 @@ class AppStateNotifier extends Notifier<AppState> {
         streak: effectiveStreak,
         longestStreak: savedLongest,
         lastCompletedDate: savedLastDate,
+        previousStreak: (data['previousStreak'] as num?)?.toInt(),
+        previousLongestStreak: (data['previousLongestStreak'] as num?)?.toInt(),
+        previousLastCompletedDate: data['previousLastCompletedDate'] as String?,
+        completedOnLastDate:
+            (data['completedOnLastDate'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList() ??
+            const <int>[],
         completedDevotionals: completed,
         bookmarkedDevotionals: bookmarks,
         favoriteDeclarations: favs,
@@ -281,6 +312,10 @@ class AppStateNotifier extends Notifier<AppState> {
         'streak': state.streak,
         'longestStreak': state.longestStreak,
         'lastCompletedDate': state.lastCompletedDate,
+        'previousStreak': state.previousStreak,
+        'previousLongestStreak': state.previousLongestStreak,
+        'previousLastCompletedDate': state.previousLastCompletedDate,
+        'completedOnLastDate': state.completedOnLastDate,
         'completedDevotionals': state.completedDevotionals,
         'bookmarkedDevotionals': state.bookmarkedDevotionals,
         'favoriteDeclarations': favMap,
@@ -324,32 +359,69 @@ class AppStateNotifier extends Notifier<AppState> {
 
   void toggleDevotionalCompletion(int dayNumber, {DateTime? now}) {
     final list = List<int>.from(state.completedDevotionals);
+    final current = now ?? DateTime.now();
+    final todayDate = DateTime.utc(current.year, current.month, current.day);
+    final todayKey = _formatDateKey(todayDate);
+
     if (list.contains(dayNumber)) {
       list.remove(dayNumber);
-      state = state.copyWith(completedDevotionals: list);
+      if (state.lastCompletedDate == todayKey &&
+          state.completedOnLastDate.contains(dayNumber)) {
+        final remainingToday = List<int>.from(state.completedOnLastDate)
+          ..remove(dayNumber);
+        if (remainingToday.isEmpty) {
+          // Roll back streak to exact pre-today snapshot.
+          state = state.copyWith(
+            completedDevotionals: list,
+            streak: state.previousStreak ?? 0,
+            longestStreak: state.previousLongestStreak ?? state.longestStreak,
+            lastCompletedDate: state.previousLastCompletedDate,
+            clearLastCompletedDate: state.previousLastCompletedDate == null,
+            clearPreviousStreakSnapshot: true,
+            completedOnLastDate: const [],
+          );
+        } else {
+          state = state.copyWith(
+            completedDevotionals: list,
+            completedOnLastDate: remainingToday,
+          );
+        }
+      } else {
+        state = state.copyWith(completedDevotionals: list);
+      }
       _saveToPrefs();
       return;
     }
 
     list.add(dayNumber);
-    final current = now ?? DateTime.now();
-    final todayDate = DateTime.utc(current.year, current.month, current.day);
-    final todayKey = _formatDateKey(todayDate);
 
-    int nextStreak = state.streak;
+    if (state.lastCompletedDate == todayKey) {
+      // Already completed a devotional today; keep snapshot & streak intact.
+      final updatedToday = List<int>.from(state.completedOnLastDate);
+      if (!updatedToday.contains(dayNumber)) {
+        updatedToday.add(dayNumber);
+      }
+      final nextStreak = state.streak > 0 ? state.streak : 1;
+      final nextLongest = nextStreak > state.longestStreak
+          ? nextStreak
+          : state.longestStreak;
+      state = state.copyWith(
+        completedDevotionals: list,
+        streak: nextStreak,
+        longestStreak: nextLongest,
+        completedOnLastDate: updatedToday,
+      );
+      _saveToPrefs();
+      return;
+    }
+
     final prevDate = _parseDateKey(state.lastCompletedDate);
+    int nextStreak;
     if (prevDate == null) {
       nextStreak = 1;
     } else {
       final gap = calendarDaysBetween(prevDate, todayDate);
-      if (gap == 0) {
-        // Already completed a devotional today; preserve current streak (min 1).
-        nextStreak = state.streak > 0 ? state.streak : 1;
-      } else if (gap == 1) {
-        nextStreak = state.streak + 1;
-      } else {
-        nextStreak = 1;
-      }
+      nextStreak = gap == 1 ? state.streak + 1 : 1;
     }
 
     final nextLongest = nextStreak > state.longestStreak
@@ -358,6 +430,10 @@ class AppStateNotifier extends Notifier<AppState> {
 
     state = state.copyWith(
       completedDevotionals: list,
+      previousStreak: state.streak,
+      previousLongestStreak: state.longestStreak,
+      previousLastCompletedDate: state.lastCompletedDate,
+      completedOnLastDate: [dayNumber],
       streak: nextStreak,
       longestStreak: nextLongest,
       lastCompletedDate: todayKey,
