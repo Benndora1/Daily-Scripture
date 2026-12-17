@@ -1,5 +1,5 @@
 name: daily_devotional_app
-description: "A new Flutter project."
+description: "Speak Life Daily Devotional — daily scripture readings, declarations, contemplative breathing sanctuary, personal prayer journal, and synthesized ambient soundscapes."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -41,6 +41,7 @@ dependencies:
   audioplayers: ^6.8.1
   share_plus: ^13.3.1
   flutter_animate: ^4.5.2
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:

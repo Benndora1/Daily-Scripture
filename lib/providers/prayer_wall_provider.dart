@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/prayer_request.dart';
+import 'shared_preferences_provider.dart';
 
 final defaultPrayers = [
   PrayerRequest(
@@ -12,8 +13,8 @@ final defaultPrayers = [
     title: "Guidance in my daily purpose & career steps",
     notes: "Asking God for wisdom and open doors aligned with His calling.",
     category: PrayerCategory.guidance,
-    createdAt: DateTime.now().subtract(const Duration(days: 3)),
-    prayedCount: 7,
+    createdAt: DateTime.now(),
+    prayedCount: 0,
     isAnswered: false,
   ),
   PrayerRequest(
@@ -22,21 +23,9 @@ final defaultPrayers = [
     notes:
         "Covering my loved ones under the shadow of the Almighty (Psalm 91).",
     category: PrayerCategory.family,
-    createdAt: DateTime.now().subtract(const Duration(days: 5)),
-    prayedCount: 14,
+    createdAt: DateTime.now(),
+    prayedCount: 0,
     isAnswered: false,
-  ),
-  PrayerRequest(
-    id: "prayer-3",
-    title: "Surrendering anxiety during difficult decision",
-    notes: "Trusting God with the timing and waiting in peace.",
-    category: PrayerCategory.personal,
-    createdAt: DateTime.now().subtract(const Duration(days: 14)),
-    prayedCount: 10,
-    isAnswered: true,
-    answeredAt: DateTime.now().subtract(const Duration(days: 2)),
-    testimonyNote:
-        "God gave supernatural clarity and peace that silenced all my worry!",
   ),
 ];
 
@@ -81,34 +70,38 @@ class PrayerWallState {
 }
 
 class PrayerWallNotifier extends Notifier<PrayerWallState> {
-  @override
-  PrayerWallState build() {
-    _loadFromPrefs();
-    return PrayerWallState(prayers: defaultPrayers);
-  }
-
   static const _prefsKey = 'daily_devotional_prayers_v1';
 
-  Future<void> _loadFromPrefs() async {
+  @override
+  PrayerWallState build() {
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final initial = PrayerWallState(prayers: defaultPrayers);
+    if (prefs == null) return initial;
+    return _hydrateFromPrefs(prefs, initial);
+  }
+
+  PrayerWallState _hydrateFromPrefs(
+    SharedPreferences prefs,
+    PrayerWallState fallback,
+  ) {
     try {
-      final prefs = await SharedPreferences.getInstance();
       final raw = prefs.getString(_prefsKey);
-      if (raw != null) {
-        final list = (jsonDecode(raw) as List)
-            .map((item) => PrayerRequest.fromJson(item as Map<String, dynamic>))
-            .toList();
-        if (list.isNotEmpty) {
-          state = state.copyWith(prayers: list);
-        }
-      }
+      if (raw == null) return fallback;
+      final list = (jsonDecode(raw) as List)
+          .map((item) => PrayerRequest.fromJson(item as Map<String, dynamic>))
+          .toList();
+      return fallback.copyWith(prayers: list);
     } catch (e) {
       debugPrint('Error loading prayers: $e');
+      return fallback;
     }
   }
 
   Future<void> _saveToPrefs() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs =
+          ref.read(sharedPreferencesProvider) ??
+          await SharedPreferences.getInstance();
       final list = state.prayers.map((p) => p.toJson()).toList();
       await prefs.setString(_prefsKey, jsonEncode(list));
     } catch (e) {

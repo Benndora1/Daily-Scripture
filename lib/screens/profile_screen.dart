@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -131,25 +132,27 @@ class ProfileScreen extends ConsumerWidget {
                           ),
                       ],
                     ),
-                    const Divider(color: Colors.white12, height: 22),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Instant Pro Testing Mode",
-                          style: GoogleFonts.instrumentSans(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textSecondary,
+                    if (kDebugMode) ...[
+                      const Divider(color: Colors.white12, height: 22),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Instant Pro Testing Mode (Debug)",
+                            style: GoogleFonts.instrumentSans(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
-                        ),
-                        Switch(
-                          value: state.isPremium,
-                          activeThumbColor: AppColors.emerald,
-                          onChanged: (val) => notifier.setPremium(val),
-                        ),
-                      ],
-                    ),
+                          Switch(
+                            value: state.isPremium,
+                            activeThumbColor: AppColors.emerald,
+                            onChanged: (val) => notifier.setPremium(val),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),

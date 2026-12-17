@@ -58,7 +58,7 @@ class PrayerWallScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          "Prayer Wall & Testimony Jar",
+                          "My Prayers & Testimony Jar",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.dmSerifDisplay(

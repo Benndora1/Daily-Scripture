@@ -116,7 +116,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final pillarWordDone = isCompleted;
     final pillarSpeakDone = spokenCount > 0;
     final pillarStillnessDone =
-        state.totalMeditationMinutes > 45 || audio.isPlaying;
+        state.totalMeditationMinutes > 0 || audio.isPlaying;
     final pillarAltarDone = state.gratitudeEntries.isNotEmpty;
     final completedPillarsCount = [
       pillarWordDone,

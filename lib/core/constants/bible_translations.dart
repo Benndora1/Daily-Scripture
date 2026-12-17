@@ -106,12 +106,23 @@ const Map<String, Map<BibleTranslation, String>> _verseTranslations = {
   },
 };
 
+String _normalizeRef(String ref) =>
+    ref.trim().replaceAll('–', '-').replaceAll('—', '-').toLowerCase();
+
 String getLocalizedVerseText(
   String reference,
   String fallbackText,
   BibleTranslation translation,
 ) {
-  final map = _verseTranslations[reference];
-  if (map == null) return fallbackText;
-  return map[translation] ?? fallbackText;
+  final direct = _verseTranslations[reference];
+  if (direct != null) {
+    return direct[translation] ?? fallbackText;
+  }
+  final target = _normalizeRef(reference);
+  for (final entry in _verseTranslations.entries) {
+    if (_normalizeRef(entry.key) == target) {
+      return entry.value[translation] ?? fallbackText;
+    }
+  }
+  return fallbackText;
 }

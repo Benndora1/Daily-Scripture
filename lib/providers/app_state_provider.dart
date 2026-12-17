@@ -7,13 +7,29 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/constants/bible_translations.dart';
 import '../models/gratitude_entry.dart';
+import 'shared_preferences_provider.dart';
 
-int _todayDayOfYear() {
+int _dayOfYearFor(DateTime date) {
+  final startOfYear = DateTime(date.year, 1, 1);
+  return date.difference(startOfYear).inDays + 1;
+}
+
+String _formatDateKey(DateTime date) {
+  return DateFormat('yyyy-MM-dd').format(date);
+}
+
+DateTime? _parseDateKey(String? raw) {
+  if (raw == null || raw.isEmpty) return null;
   try {
-    return int.parse(DateFormat("D").format(DateTime.now()));
+    final parts = raw.split('-');
+    if (parts.length != 3) return null;
+    return DateTime(
+      int.parse(parts[0]),
+      int.parse(parts[1]),
+      int.parse(parts[2]),
+    );
   } catch (_) {
-    final now = DateTime.now();
-    return now.difference(DateTime(now.year, 1, 1)).inDays + 1;
+    return null;
   }
 }
 
@@ -21,6 +37,7 @@ class AppState {
   final int selectedDay;
   final int streak;
   final int longestStreak;
+  final String? lastCompletedDate; // ISO 'yyyy-MM-dd'
   final List<int> completedDevotionals;
   final List<int> bookmarkedDevotionals;
   final Map<int, List<int>> favoriteDeclarations; // dayOfYear -> declaration IDs
@@ -38,9 +55,10 @@ class AppState {
 
   const AppState({
     required this.selectedDay,
-    this.streak = 7,
-    this.longestStreak = 14,
-    this.completedDevotionals = const [1],
+    this.streak = 0,
+    this.longestStreak = 0,
+    this.lastCompletedDate,
+    this.completedDevotionals = const [],
     this.bookmarkedDevotionals = const [],
     this.favoriteDeclarations = const {},
     this.devotionalNotes = const {},
@@ -49,8 +67,8 @@ class AppState {
     this.preferredTranslation = BibleTranslation.niv,
     this.dailyRhythm = 'morning',
     this.gratitudeEntries = const [],
-    this.manifestedDecrees = 12,
-    this.totalMeditationMinutes = 45,
+    this.manifestedDecrees = 0,
+    this.totalMeditationMinutes = 0,
     this.unlockedPacks = const ['panic_to_peace'],
     this.isPremium = false,
     this.offlineDownloaded = false,
@@ -72,6 +90,8 @@ class AppState {
     int? selectedDay,
     int? streak,
     int? longestStreak,
+    String? lastCompletedDate,
+    bool clearLastCompletedDate = false,
     List<int>? completedDevotionals,
     List<int>? bookmarkedDevotionals,
     Map<int, List<int>>? favoriteDeclarations,
@@ -91,6 +111,9 @@ class AppState {
       selectedDay: selectedDay ?? this.selectedDay,
       streak: streak ?? this.streak,
       longestStreak: longestStreak ?? this.longestStreak,
+      lastCompletedDate: clearLastCompletedDate
+          ? null
+          : (lastCompletedDate ?? this.lastCompletedDate),
       completedDevotionals: completedDevotionals ?? this.completedDevotionals,
       bookmarkedDevotionals:
           bookmarkedDevotionals ?? this.bookmarkedDevotionals,
@@ -112,97 +135,125 @@ class AppState {
 }
 
 class AppStateNotifier extends Notifier<AppState> {
+  static const _prefsKey = 'daily_devotional_app_state_v1';
+  int _lastKnownToday = _dayOfYearFor(DateTime.now());
+
   @override
   AppState build() {
-    _loadFromPrefs();
-    return AppState(selectedDay: _todayDayOfYear());
+    final now = DateTime.now();
+    _lastKnownToday = _dayOfYearFor(now);
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final initial = AppState(selectedDay: _lastKnownToday);
+    if (prefs == null) return initial;
+    return _hydrateFromPrefs(prefs, initial, now);
   }
 
-  static const _prefsKey = 'daily_devotional_app_state_v1';
-
-  Future<void> _loadFromPrefs() async {
+  AppState _hydrateFromPrefs(
+    SharedPreferences prefs,
+    AppState fallback,
+    DateTime now,
+  ) {
     try {
-      final prefs = await SharedPreferences.getInstance();
       final raw = prefs.getString(_prefsKey);
-      if (raw != null) {
-        final data = jsonDecode(raw) as Map<String, dynamic>;
+      if (raw == null) return fallback;
+      final data = jsonDecode(raw) as Map<String, dynamic>;
 
-        final completed =
-            (data['completedDevotionals'] as List?)
-                ?.map((e) => (e as num).toInt())
-                .toList() ??
-            [1];
+      final completed =
+          (data['completedDevotionals'] as List?)
+              ?.map((e) => (e as num).toInt())
+              .toList() ??
+          const <int>[];
 
-        final bookmarks =
-            (data['bookmarkedDevotionals'] as List?)
-                ?.map((e) => (e as num).toInt())
-                .toList() ??
-            [];
+      final bookmarks =
+          (data['bookmarkedDevotionals'] as List?)
+              ?.map((e) => (e as num).toInt())
+              .toList() ??
+          const <int>[];
 
-        final favRaw =
-            data['favoriteDeclarations'] as Map<String, dynamic>? ?? {};
-        final favs = favRaw.map(
-          (k, v) => MapEntry(
-            int.tryParse(k) ?? 1,
-            (v as List).map((id) => (id as num).toInt()).toList(),
-          ),
-        );
+      final favRaw =
+          data['favoriteDeclarations'] as Map<String, dynamic>? ?? {};
+      final favs = favRaw.map(
+        (k, v) => MapEntry(
+          int.tryParse(k) ?? 1,
+          (v as List).map((id) => (id as num).toInt()).toList(),
+        ),
+      );
 
-        final notesRaw = data['devotionalNotes'] as Map<String, dynamic>? ?? {};
-        final notes = notesRaw.map(
-          (k, v) => MapEntry(int.tryParse(k) ?? 1, v.toString()),
-        );
+      final notesRaw = data['devotionalNotes'] as Map<String, dynamic>? ?? {};
+      final notes = notesRaw.map(
+        (k, v) => MapEntry(int.tryParse(k) ?? 1, v.toString()),
+      );
 
-        final spokenRaw =
-            data['spokenDeclarations'] as Map<String, dynamic>? ?? {};
-        final spoken = spokenRaw.map(
-          (k, v) => MapEntry(
-            int.tryParse(k) ?? 1,
-            (v as List).map((id) => (id as num).toInt()).toList(),
-          ),
-        );
+      final spokenRaw =
+          data['spokenDeclarations'] as Map<String, dynamic>? ?? {};
+      final spoken = spokenRaw.map(
+        (k, v) => MapEntry(
+          int.tryParse(k) ?? 1,
+          (v as List).map((id) => (id as num).toInt()).toList(),
+        ),
+      );
 
-        final gratitudeList =
-            (data['gratitudeEntries'] as List?)
-                ?.map((g) => GratitudeEntry.fromJson(g as Map<String, dynamic>))
-                .toList() ??
-            [];
+      final gratitudeList =
+          (data['gratitudeEntries'] as List?)
+              ?.map((g) => GratitudeEntry.fromJson(g as Map<String, dynamic>))
+              .toList() ??
+          const <GratitudeEntry>[];
 
-        state = state.copyWith(
-          streak: (data['streak'] as num?)?.toInt() ?? 7,
-          longestStreak: (data['longestStreak'] as num?)?.toInt() ?? 14,
-          completedDevotionals: completed,
-          bookmarkedDevotionals: bookmarks,
-          favoriteDeclarations: favs,
-          devotionalNotes: notes,
-          spokenDeclarations: spoken,
-          selectedThemeId:
-              data['selectedThemeId'] as String? ?? 'obsidian_gold',
-          preferredTranslation: BibleTranslation.fromKey(
-            data['preferredTranslation'] as String? ?? 'NIV',
-          ),
-          dailyRhythm: data['dailyRhythm'] as String? ?? 'morning',
-          gratitudeEntries: gratitudeList,
-          manifestedDecrees: (data['manifestedDecrees'] as num?)?.toInt() ?? 12,
-          totalMeditationMinutes:
-              (data['totalMeditationMinutes'] as num?)?.toInt() ?? 45,
-          unlockedPacks:
-              (data['unlockedPacks'] as List?)
-                  ?.map((e) => e.toString())
-                  .toList() ??
-              ['panic_to_peace'],
-          isPremium: data['isPremium'] as bool? ?? false,
-          offlineDownloaded: data['offlineDownloaded'] as bool? ?? false,
-        );
+      final savedStreak = (data['streak'] as num?)?.toInt() ?? 0;
+      final savedLongest = (data['longestStreak'] as num?)?.toInt() ?? 0;
+      final savedLastDate = data['lastCompletedDate'] as String?;
+
+      // Reset active streak if more than 1 calendar day has elapsed since last completion.
+      int effectiveStreak = savedStreak;
+      final parsedLast = _parseDateKey(savedLastDate);
+      if (parsedLast == null) {
+        effectiveStreak = 0;
+      } else {
+        final todayDate = DateTime(now.year, now.month, now.day);
+        final dayGap = todayDate.difference(parsedLast).inDays;
+        if (dayGap > 1) {
+          effectiveStreak = 0;
+        }
       }
+
+      return fallback.copyWith(
+        streak: effectiveStreak,
+        longestStreak: savedLongest,
+        lastCompletedDate: savedLastDate,
+        completedDevotionals: completed,
+        bookmarkedDevotionals: bookmarks,
+        favoriteDeclarations: favs,
+        devotionalNotes: notes,
+        spokenDeclarations: spoken,
+        selectedThemeId:
+            data['selectedThemeId'] as String? ?? 'obsidian_gold',
+        preferredTranslation: BibleTranslation.fromKey(
+          data['preferredTranslation'] as String? ?? 'NIV',
+        ),
+        dailyRhythm: data['dailyRhythm'] as String? ?? 'morning',
+        gratitudeEntries: gratitudeList,
+        manifestedDecrees: (data['manifestedDecrees'] as num?)?.toInt() ?? 0,
+        totalMeditationMinutes:
+            (data['totalMeditationMinutes'] as num?)?.toInt() ?? 0,
+        unlockedPacks:
+            (data['unlockedPacks'] as List?)
+                ?.map((e) => e.toString())
+                .toList() ??
+            const ['panic_to_peace'],
+        isPremium: data['isPremium'] as bool? ?? false,
+        offlineDownloaded: data['offlineDownloaded'] as bool? ?? false,
+      );
     } catch (e) {
-      debugPrint('Error loading app state: $e');
+      debugPrint('Error hydrating app state: $e');
+      return fallback;
     }
   }
 
   Future<void> _saveToPrefs() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs =
+          ref.read(sharedPreferencesProvider) ??
+          await SharedPreferences.getInstance();
       final notesMap = state.devotionalNotes.map(
         (k, v) => MapEntry(k.toString(), v),
       );
@@ -216,6 +267,7 @@ class AppStateNotifier extends Notifier<AppState> {
       final data = {
         'streak': state.streak,
         'longestStreak': state.longestStreak,
+        'lastCompletedDate': state.lastCompletedDate,
         'completedDevotionals': state.completedDevotionals,
         'bookmarkedDevotionals': state.bookmarkedDevotionals,
         'favoriteDeclarations': favMap,
@@ -239,18 +291,64 @@ class AppStateNotifier extends Notifier<AppState> {
     }
   }
 
-  void setSelectedDay(int day) {
-    state = state.copyWith(selectedDay: day.clamp(1, 365));
+  /// Advances [selectedDay] if the calendar rolled past midnight while the app
+  /// remained open on the previous day.
+  void syncTodayIfRolledOver([DateTime? nowOverride]) {
+    final now = nowOverride ?? DateTime.now();
+    final currentToday = _dayOfYearFor(now);
+    if (currentToday != _lastKnownToday) {
+      final wasViewingPreviousToday = state.selectedDay == _lastKnownToday;
+      _lastKnownToday = currentToday;
+      if (wasViewingPreviousToday) {
+        state = state.copyWith(selectedDay: currentToday);
+      }
+    }
   }
 
-  void toggleDevotionalCompletion(int dayNumber) {
+  void setSelectedDay(int day) {
+    state = state.copyWith(selectedDay: day.clamp(1, 366));
+  }
+
+  void toggleDevotionalCompletion(int dayNumber, {DateTime? now}) {
     final list = List<int>.from(state.completedDevotionals);
     if (list.contains(dayNumber)) {
       list.remove(dayNumber);
-    } else {
-      list.add(dayNumber);
+      state = state.copyWith(completedDevotionals: list);
+      _saveToPrefs();
+      return;
     }
-    state = state.copyWith(completedDevotionals: list);
+
+    list.add(dayNumber);
+    final current = now ?? DateTime.now();
+    final todayDate = DateTime(current.year, current.month, current.day);
+    final todayKey = _formatDateKey(todayDate);
+
+    int nextStreak = state.streak;
+    final prevDate = _parseDateKey(state.lastCompletedDate);
+    if (prevDate == null) {
+      nextStreak = 1;
+    } else {
+      final gap = todayDate.difference(prevDate).inDays;
+      if (gap == 0) {
+        // Already completed a devotional today; preserve current streak (min 1).
+        nextStreak = state.streak > 0 ? state.streak : 1;
+      } else if (gap == 1) {
+        nextStreak = state.streak + 1;
+      } else {
+        nextStreak = 1;
+      }
+    }
+
+    final nextLongest = nextStreak > state.longestStreak
+        ? nextStreak
+        : state.longestStreak;
+
+    state = state.copyWith(
+      completedDevotionals: list,
+      streak: nextStreak,
+      longestStreak: nextLongest,
+      lastCompletedDate: todayKey,
+    );
     _saveToPrefs();
   }
 
