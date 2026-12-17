@@ -70,6 +70,10 @@ class AppState {
   final List<String> unlockedPacks;
   final bool isPremium;
   final bool offlineDownloaded;
+  final bool reminderEnabled;
+  final int reminderHour;
+  final int reminderMinute;
+  final bool onboardingCompleted;
 
   const AppState({
     required this.selectedDay,
@@ -94,6 +98,10 @@ class AppState {
     this.unlockedPacks = const ['panic_to_peace'],
     this.isPremium = false,
     this.offlineDownloaded = false,
+    this.reminderEnabled = false,
+    this.reminderHour = 7,
+    this.reminderMinute = 0,
+    this.onboardingCompleted = false,
   });
 
   bool isDeclarationFavorite(int dayOfYear, int declarationId) {
@@ -133,6 +141,10 @@ class AppState {
     List<String>? unlockedPacks,
     bool? isPremium,
     bool? offlineDownloaded,
+    bool? reminderEnabled,
+    int? reminderHour,
+    int? reminderMinute,
+    bool? onboardingCompleted,
   }) {
     return AppState(
       selectedDay: selectedDay ?? this.selectedDay,
@@ -167,6 +179,10 @@ class AppState {
       unlockedPacks: unlockedPacks ?? this.unlockedPacks,
       isPremium: isPremium ?? this.isPremium,
       offlineDownloaded: offlineDownloaded ?? this.offlineDownloaded,
+      reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+      reminderHour: reminderHour ?? this.reminderHour,
+      reminderMinute: reminderMinute ?? this.reminderMinute,
+      onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
     );
   }
 }
@@ -286,6 +302,10 @@ class AppStateNotifier extends Notifier<AppState> {
             const ['panic_to_peace'],
         isPremium: data['isPremium'] as bool? ?? false,
         offlineDownloaded: data['offlineDownloaded'] as bool? ?? false,
+        reminderEnabled: data['reminderEnabled'] as bool? ?? false,
+        reminderHour: (data['reminderHour'] as num?)?.toInt() ?? 7,
+        reminderMinute: (data['reminderMinute'] as num?)?.toInt() ?? 0,
+        onboardingCompleted: data['onboardingCompleted'] as bool? ?? false,
       );
     } catch (e) {
       debugPrint('Error hydrating app state: $e');
@@ -332,6 +352,10 @@ class AppStateNotifier extends Notifier<AppState> {
         'unlockedPacks': state.unlockedPacks,
         'isPremium': state.isPremium,
         'offlineDownloaded': state.offlineDownloaded,
+        'reminderEnabled': state.reminderEnabled,
+        'reminderHour': state.reminderHour,
+        'reminderMinute': state.reminderMinute,
+        'onboardingCompleted': state.onboardingCompleted,
       };
       await prefs.setString(_prefsKey, jsonEncode(data));
     } catch (e) {
@@ -551,6 +575,24 @@ class AppStateNotifier extends Notifier<AppState> {
 
   void setOfflineDownloaded(bool downloaded) {
     state = state.copyWith(offlineDownloaded: downloaded);
+    _saveToPrefs();
+  }
+
+  void setReminder({
+    required bool enabled,
+    required int hour,
+    required int minute,
+  }) {
+    state = state.copyWith(
+      reminderEnabled: enabled,
+      reminderHour: hour.clamp(0, 23),
+      reminderMinute: minute.clamp(0, 59),
+    );
+    _saveToPrefs();
+  }
+
+  void completeOnboarding() {
+    state = state.copyWith(onboardingCompleted: true);
     _saveToPrefs();
   }
 }

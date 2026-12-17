@@ -11,6 +11,7 @@ import 'package:daily_devotional_app/providers/shared_preferences_provider.dart'
 import 'package:daily_devotional_app/screens/devotional_reader_screen.dart';
 import 'package:daily_devotional_app/screens/favorites_screen.dart';
 import 'package:daily_devotional_app/screens/home_screen.dart';
+import 'package:daily_devotional_app/screens/onboarding_screen.dart';
 import 'package:daily_devotional_app/screens/packs_screen.dart';
 import 'package:daily_devotional_app/screens/prayer_wall_screen.dart';
 import 'package:daily_devotional_app/screens/profile_screen.dart';
@@ -29,7 +30,9 @@ void main() {
   testWidgets('App displays the devotional navigation and core features', (
     WidgetTester tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      'daily_devotional_app_state_v1': jsonEncode({'onboardingCompleted': true}),
+    });
     final prefs = await SharedPreferences.getInstance();
 
     await tester.pumpWidget(
@@ -45,6 +48,28 @@ void main() {
     expect(find.text('Series'), findsOneWidget);
     expect(find.text('Library'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
+  });
+
+  testWidgets('First launch shows 3-step onboarding and transitions to MainShell', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: const DailyDevotionalApp(),
+      ),
+    );
+
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
+
+    await tester.tap(find.text('Skip'));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Today'), findsOneWidget);
   });
 
   test('New users start at zero stats and real streak tracks consecutive days', () async {
@@ -221,6 +246,7 @@ void main() {
     final theme = AppTheme.getTheme(AppThemes.getById('obsidian_gold'));
 
     final screens = <String, Widget>{
+      'OnboardingScreen': const OnboardingScreen(),
       'HomeScreen': const HomeScreen(),
       'PrayerWallScreen': const PrayerWallScreen(),
       'SanctuaryScreen': const SanctuaryScreen(),

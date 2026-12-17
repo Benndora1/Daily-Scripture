@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/constants/bible_translations.dart';
+import '../core/services/reminder_service.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/theme_model.dart';
 import '../data/devotionals_data.dart';
@@ -161,6 +162,166 @@ class ProfileScreen extends ConsumerWidget {
                     _buildStat(context, "🏆 ${state.longestStreak}", "Best Streak"),
                     _buildStat(context, "📖 ${state.completedDevotionals.length}", "Completed"),
                     _buildStat(context, "🗣️ ${state.manifestedDecrees}", "Decrees"),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Daily Devotional Reminder (tied to Morning / Evening Rhythm)
+              Text(
+                "DAILY DEVOTIONAL REMINDER",
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1.2, color: AppColors.gold),
+              ),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.bgCard,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.borderGold),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.notifications_active_outlined,
+                          size: 20,
+                          color: AppColors.goldLight,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                state.dailyRhythm == 'evening'
+                                    ? "Evening Stillness Reminder"
+                                    : "Morning Mercies Reminder",
+                                style: Theme.of(context).textTheme.bodyLarge
+                                    ?.copyWith(fontWeight: FontWeight.w700),
+                              ),
+                              Text(
+                                state.reminderEnabled
+                                    ? "Daily at ${_formatReminderTime(state.reminderHour, state.reminderMinute)} (${state.dailyRhythm})"
+                                    : "Off · Tap to schedule a daily devotional nudge",
+                                style: Theme.of(context).textTheme.labelSmall
+                                    ?.copyWith(color: AppColors.textSecondary),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Semantics(
+                          toggled: state.reminderEnabled,
+                          label: 'Toggle daily devotional reminder',
+                          child: Switch(
+                            value: state.reminderEnabled,
+                            activeThumbColor: AppColors.gold,
+                            onChanged: (enabled) async {
+                              notifier.setReminder(
+                                enabled: enabled,
+                                hour: state.reminderHour,
+                                minute: state.reminderMinute,
+                              );
+                              if (enabled) {
+                                final granted = await ReminderService.instance
+                                    .requestPermissions();
+                                if (granted) {
+                                  await ReminderService.instance
+                                      .scheduleDailyReminder(
+                                    hour: state.reminderHour,
+                                    minute: state.reminderMinute,
+                                    dailyRhythm: state.dailyRhythm,
+                                  );
+                                }
+                              } else {
+                                await ReminderService.instance
+                                    .cancelDailyReminder();
+                              }
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Divider(color: Colors.white12, height: 20),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      alignment: WrapAlignment.spaceBetween,
+                      children: [
+                        SegmentedButton<String>(
+                          segments: const [
+                            ButtonSegment(
+                              value: 'morning',
+                              label: Text('Morning'),
+                              icon: Icon(Icons.wb_sunny_outlined, size: 15),
+                            ),
+                            ButtonSegment(
+                              value: 'evening',
+                              label: Text('Evening'),
+                              icon: Icon(Icons.nights_stay_outlined, size: 15),
+                            ),
+                          ],
+                          selected: {state.dailyRhythm},
+                          onSelectionChanged: (sel) async {
+                            final rhythm = sel.first;
+                            notifier.setRhythm(rhythm);
+                            if (state.reminderEnabled) {
+                              await ReminderService.instance
+                                  .scheduleDailyReminder(
+                                hour: state.reminderHour,
+                                minute: state.reminderMinute,
+                                dailyRhythm: rhythm,
+                              );
+                            }
+                          },
+                        ),
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.goldLight,
+                            side: const BorderSide(color: AppColors.borderGold),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () async {
+                            final picked = await showTimePicker(
+                              context: context,
+                              initialTime: TimeOfDay(
+                                hour: state.reminderHour,
+                                minute: state.reminderMinute,
+                              ),
+                            );
+                            if (picked == null) return;
+                            notifier.setReminder(
+                              enabled: true,
+                              hour: picked.hour,
+                              minute: picked.minute,
+                            );
+                            final granted = await ReminderService.instance
+                                .requestPermissions();
+                            if (granted) {
+                              await ReminderService.instance
+                                  .scheduleDailyReminder(
+                                hour: picked.hour,
+                                minute: picked.minute,
+                                dailyRhythm: state.dailyRhythm,
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.schedule_rounded, size: 16),
+                          label: Text(
+                            _formatReminderTime(
+                              state.reminderHour,
+                              state.reminderMinute,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -406,6 +567,12 @@ class ProfileScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  String _formatReminderTime(int hour, int minute) {
+    final period = hour >= 12 ? 'PM' : 'AM';
+    final h = hour % 12 == 0 ? 12 : hour % 12;
+    return '$h:${minute.toString().padLeft(2, '0')} $period';
   }
 
   Widget _buildStat(BuildContext context, String val, String label) {

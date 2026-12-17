@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/services/reminder_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_model.dart';
 import 'providers/app_state_provider.dart';
 import 'providers/shared_preferences_provider.dart';
 import 'screens/main_shell.dart';
+import 'screens/onboarding_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,6 +19,7 @@ void main() async {
   // Preload SharedPreferences before runApp so providers hydrate synchronously
   // and early user taps can never overwrite saved state with defaults.
   final prefs = await SharedPreferences.getInstance();
+  await ReminderService.instance.initialize();
 
   // Set system UI overlay style to dark with translucent status bar
   SystemChrome.setSystemUIOverlayStyle(
@@ -75,7 +78,9 @@ class _DailyDevotionalAppState extends ConsumerState<DailyDevotionalApp>
       title: 'Speak Life Devotional',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.getTheme(currentThemeOption),
-      home: const MainShell(),
+      home: state.onboardingCompleted
+          ? const MainShell()
+          : const OnboardingScreen(),
     );
   }
 }
